@@ -1058,10 +1058,6 @@ The figures, numerical outputs, and statistical summaries presented in this repo
 
 ---
 
-\<p align="center">
-&#x20; \<strong>RESEARCH CONDUCTED BY AHMET SOLMAZ\</strong>
-\</p>
+RESEARCH CONDUCTED BY AHMET SOLMAZ\</strong>
 
-\<p align="center">
-&#x20; \<em>Atmospheric Drought • Climatology • Hydroclimatic Variability • Advanced Statistical Analysis\</em>
-\</p>
+Atmospheric Drought • Climatology • Hydroclimatic Variability • Advanced Statistical Analysis\</em>
