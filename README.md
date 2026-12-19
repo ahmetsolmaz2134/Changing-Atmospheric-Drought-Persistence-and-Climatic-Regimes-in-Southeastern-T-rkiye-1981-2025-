@@ -661,279 +661,261 @@ The drought spell and cumulative severity metrics are interpreted according to t
 
 ## 14. Complete Research Figure Gallery
 
-All PNG figures currently present in the repository are included below. The relative paths refer to files in the repository root.
+The figures below are embedded directly from files in the repository root. Each image uses its exact, case-sensitive filename; no external image hosting or HTML is required.
 
-### 14.1. Main Drought and Regional Comparison Figures
+### Main Figures
 
-#### Figure 1. SPI-3 Across Nine Provinces
+**01_SPI_SPEI_Box.png**
 
+![01_SPI_SPEI_Box.png](./01_SPI_SPEI_Box.png)
 
+**01_SPI3_9provinces.png**
 
-#### Figure 2. SPI–SPEI Distribution Comparison
+![01_SPI3_9provinces.png](./01_SPI3_9provinces.png)
 
+**02_SPI_SPEI_Heat.png**
 
+![02_SPI_SPEI_Heat.png](./02_SPI_SPEI_Heat.png)
 
-#### Figure 3. SPI-6 Across Nine Provinces
+**02_SPI6_9provinces.png**
 
+![02_SPI6_9provinces.png](./02_SPI6_9provinces.png)
 
+**03_SPI12_9provinces.png**
 
-#### Figure 4. SPI–SPEI Comparative Heatmap
+![03_SPI12_9provinces.png](./03_SPI12_9provinces.png)
 
+**03_VPD_Box.png**
 
+![03_VPD_Box.png](./03_VPD_Box.png)
 
-#### Figure 5. SPI-12 Across Nine Provinces
+**04_Drought_Metrics_9provinces.png**
 
+![04_Drought_Metrics_9provinces.png](./04_Drought_Metrics_9provinces.png)
 
+**04_VPD_Trend.png**
 
-#### Figure 6. VPD Distribution
+![04_VPD_Trend.png](./04_VPD_Trend.png)
 
+**05_Duration_Severity.png**
 
+![05_Duration_Severity.png](./05_Duration_Severity.png)
 
-#### Figure 7. Drought Metrics Across Nine Provinces
+**05_SPI12_Heatmap_9provinces.png**
 
+![05_SPI12_Heatmap_9provinces.png](./05_SPI12_Heatmap_9provinces.png)
 
+**06_HMM_Regimes.png**
 
-#### Figure 8. VPD Trend Analysis
+![06_HMM_Regimes.png](./06_HMM_Regimes.png)
 
+**07_HMM_Share.png**
 
+![07_HMM_Share.png](./07_HMM_Share.png)
 
-#### Figure 9. Drought Duration and Severity
+**08_Copula_Compound.png**
 
+![08_Copula_Compound.png](./08_Copula_Compound.png)
 
+**09_Coupling_Matrix.png**
 
-#### Figure 10. SPI-12 Regional Heatmap
+![09_Coupling_Matrix.png](./09_Coupling_Matrix.png)
 
+**10_Synthesis_Z.png**
 
+![10_Synthesis_Z.png](./10_Synthesis_Z.png)
 
-#### Figure 11. HMM Climatic Regimes
+**12.png**
 
+![12.png](./12.png)
 
+### S3 — PET, Water Balance and SPI–SPEI
 
-#### Figure 12. HMM Regime Shares
+**S3_01_PET_vs_Precipitation.png**
 
+![S3_01_PET_vs_Precipitation.png](./S3_01_PET_vs_Precipitation.png)
 
+**S3_02_Climatic_Water_Balance.png**
 
-#### Figure 13. Copula-Based Compound Events
+![S3_02_Climatic_Water_Balance.png](./S3_02_Climatic_Water_Balance.png)
 
+**S3_03_SPEI3_9provinces.png**
 
+![S3_03_SPEI3_9provinces.png](./S3_03_SPEI3_9provinces.png)
 
-#### Figure 14. Integrated Coupling Matrix
+**S3_04_SPEI6_9provinces.png**
 
+![S3_04_SPEI6_9provinces.png](./S3_04_SPEI6_9provinces.png)
 
+**S3_05_SPEI12_9provinces.png**
 
-#### Figure 15. Integrated Hydroclimatic Synthesis
+![S3_05_SPEI12_9provinces.png](./S3_05_SPEI12_9provinces.png)
 
+**S3_06_SPI12_vs_SPEI12.png**
 
+![S3_06_SPI12_vs_SPEI12.png](./S3_06_SPI12_vs_SPEI12.png)
 
-#### Figure 16. Additional Integrated Output
+**S3_07_SPI_SPEI_Correlation.png**
 
+![S3_07_SPI_SPEI_Correlation.png](./S3_07_SPI_SPEI_Correlation.png)
 
+### S4 — VPD Dynamics
 
----
+**S4_01_Monthly_VPD_Trajectories.png**
 
-### 14.2. Supplementary S3: PET, Water Balance, and SPI–SPEI Analysis
+![S4_01_Monthly_VPD_Trajectories.png](./S4_01_Monthly_VPD_Trajectories.png)
 
-#### Figure S3-1. PET and Precipitation
+**S4_02_VPD_Anomalies_Deseasonalized.png**
 
+![S4_02_VPD_Anomalies_Deseasonalized.png](./S4_02_VPD_Anomalies_Deseasonalized.png)
 
+**S4_03_Annual_VPD_Anomaly_Heatmap.png**
 
-#### Figure S3-2. Climatic Water Balance
+![S4_03_Annual_VPD_Anomaly_Heatmap.png](./S4_03_Annual_VPD_Anomaly_Heatmap.png)
 
+**S4_04_High_VPD_Frequency_Duration.png**
 
+![S4_04_High_VPD_Frequency_Duration.png](./S4_04_High_VPD_Frequency_Duration.png)
 
-#### Figure S3-3. SPEI-3 Across Nine Provinces
+**S4_05_Seasonal_VPD_Distribution.png**
 
+![S4_05_Seasonal_VPD_Distribution.png](./S4_05_Seasonal_VPD_Distribution.png)
 
+**S4_06_Monthly_VPD_Climatology_IQR.png**
 
-#### Figure S3-4. SPEI-6 Across Nine Provinces
+![S4_06_Monthly_VPD_Climatology_IQR.png](./S4_06_Monthly_VPD_Climatology_IQR.png)
 
+### S5 — Trend and Persistence Diagnostics
 
+**S5_01_Lag1_ACF_Heatmap.png**
 
-#### Figure S3-5. SPEI-12 Across Nine Provinces
+![S5_01_Lag1_ACF_Heatmap.png](./S5_01_Lag1_ACF_Heatmap.png)
 
+**S5_02_MannKendall_Tau_Heatmap.png**
 
+![S5_02_MannKendall_Tau_Heatmap.png](./S5_02_MannKendall_Tau_Heatmap.png)
 
-#### Figure S3-6. SPI-12 versus SPEI-12
+**S5_03_Sen_Slope_DotPlot.png**
 
+![S5_03_Sen_Slope_DotPlot.png](./S5_03_Sen_Slope_DotPlot.png)
 
+**S5_04_MK_vs_MMKH_Pvalues.png**
 
-#### Figure S3-7. SPI–SPEI Correlation Analysis
+![S5_04_MK_vs_MMKH_Pvalues.png](./S5_04_MK_vs_MMKH_Pvalues.png)
 
+### S6 — Pettitt Change-Point Analysis
 
+**S6_01_Pettitt_ChangePoint_Heatmap.png**
 
----
+![S6_01_Pettitt_ChangePoint_Heatmap.png](./S6_01_Pettitt_ChangePoint_Heatmap.png)
 
-### 14.3. Supplementary S4: Atmospheric Dryness and VPD Dynamics
+**S6_02_Pre_vs_Post_Mean_Shift.png**
 
-#### Figure S4-1. Monthly VPD Trajectories
+![S6_02_Pre_vs_Post_Mean_Shift.png](./S6_02_Pre_vs_Post_Mean_Shift.png)
 
+**S6_03_SPEI12_Regime_Shifts.png**
 
+![S6_03_SPEI12_Regime_Shifts.png](./S6_03_SPEI12_Regime_Shifts.png)
 
-#### Figure S4-2. Deseasonalized VPD Anomalies
+**S6_04_VPD_Regime_Shifts.png**
 
+![S6_04_VPD_Regime_Shifts.png](./S6_04_VPD_Regime_Shifts.png)
 
+**S6_05_CWB_Regime_Shifts.png**
 
-#### Figure S4-3. Annual VPD Anomaly Heatmap
+![S6_05_CWB_Regime_Shifts.png](./S6_05_CWB_Regime_Shifts.png)
 
+### S7 — Wavelet Analysis
 
+**S7_GWS_pre_9provinces.png**
 
-#### Figure S4-4. High-VPD Frequency and Duration
+![S7_GWS_pre_9provinces.png](./S7_GWS_pre_9provinces.png)
 
+**S7_GWS_spei_12_9provinces.png**
 
+![S7_GWS_spei_12_9provinces.png](./S7_GWS_spei_12_9provinces.png)
 
-#### Figure S4-5. Seasonal VPD Distribution
+**S7_GWS_spi_12_9provinces.png**
 
+![S7_GWS_spi_12_9provinces.png](./S7_GWS_spi_12_9provinces.png)
 
+**S7_GWS_vpd_kpa_9provinces.png**
 
-#### Figure S4-6. Monthly VPD Climatology and Interquartile Range
+![S7_GWS_vpd_kpa_9provinces.png](./S7_GWS_vpd_kpa_9provinces.png)
 
+**S7_WPS_pre_9provinces.png**
 
+![S7_WPS_pre_9provinces.png](./S7_WPS_pre_9provinces.png)
 
----
+**S7_WPS_spei_12_9provinces.png**
 
-### 14.4. Supplementary S5: Trend and Persistence Diagnostics
+![S7_WPS_spei_12_9provinces.png](./S7_WPS_spei_12_9provinces.png)
 
-#### Figure S5-1. Lag-1 Autocorrelation Heatmap
+**S7_WPS_spi_12_9provinces.png**
 
+![S7_WPS_spi_12_9provinces.png](./S7_WPS_spi_12_9provinces.png)
 
+**S7_WPS_vpd_kpa_9provinces.png**
 
-#### Figure S5-2. Mann–Kendall Tau Heatmap
+![S7_WPS_vpd_kpa_9provinces.png](./S7_WPS_vpd_kpa_9provinces.png)
 
+### S8 — Hidden Markov Models
 
+**S8_01_AIC_BIC.png**
 
-#### Figure S5-3. Sen's Slope Dot Plot
+![S8_01_AIC_BIC.png](./S8_01_AIC_BIC.png)
 
+**S8_01_HMM_AIC_BIC.png**
 
+![S8_01_HMM_AIC_BIC.png](./S8_01_HMM_AIC_BIC.png)
 
-#### Figure S5-4. Mann–Kendall versus Modified Mann–Kendall P-values
+**S8_02_HMM_Regimes.png**
 
+![S8_02_HMM_Regimes.png](./S8_02_HMM_Regimes.png)
 
+**S8_02_Regimes.png**
 
----
+![S8_02_Regimes.png](./S8_02_Regimes.png)
 
-### 14.5. Supplementary S6: Pettitt Change-Point Analysis
+**S8_03_Durations.png**
 
-#### Figure S6-1. Pettitt Change-Point Heatmap
+![S8_03_Durations.png](./S8_03_Durations.png)
 
+**S8_03_HMM_Durations.png**
 
+![S8_03_HMM_Durations.png](./S8_03_HMM_Durations.png)
 
-#### Figure S6-2. Pre-change versus Post-change Mean Values
+### S9 — Copula and Compound Events
 
+**S9_01_Copula_Dependence.png**
 
+![S9_01_Copula_Dependence.png](./S9_01_Copula_Dependence.png)
 
-#### Figure S6-3. SPEI-12 Structural Changes
+**S9_01_Dependence.png**
 
+![S9_01_Dependence.png](./S9_01_Dependence.png)
 
+**S9_02_Compound_Heatmap.png**
 
-#### Figure S6-4. VPD Structural Changes
+![S9_02_Compound_Heatmap.png](./S9_02_Compound_Heatmap.png)
 
+**S9_03_Copula_Scatter.png**
 
+![S9_03_Copula_Scatter.png](./S9_03_Copula_Scatter.png)
 
-#### Figure S6-5. Climatic Water Balance Structural Changes
+**S9_03_Pseudo_Scatter.png**
 
+![S9_03_Pseudo_Scatter.png](./S9_03_Pseudo_Scatter.png)
 
+### S10 — Transfer Entropy
 
----
+**S10_01_TE_Heatmap.png**
 
-### 14.6. Supplementary S7: Wavelet Analysis
+![S10_01_TE_Heatmap.png](./S10_01_TE_Heatmap.png)
 
-#### Figure S7-1. Global Wavelet Spectrum of Precipitation
+**S10_02_TE_By_Pathway.png**
 
-
-
-#### Figure S7-2. Global Wavelet Spectrum of SPEI-12
-
-
-
-#### Figure S7-3. Global Wavelet Spectrum of SPI-12
-
-
-
-#### Figure S7-4. Global Wavelet Spectrum of VPD
-
-
-
-#### Figure S7-5. Wavelet Power Spectrum of Precipitation
-
-
-
-#### Figure S7-6. Wavelet Power Spectrum of SPEI-12
-
-
-
-#### Figure S7-7. Wavelet Power Spectrum of SPI-12
-
-
-
-#### Figure S7-8. Wavelet Power Spectrum of VPD
-
-
-
----
-
-### 14.7. Supplementary S8: Hidden Markov Models
-
-#### Figure S8-1. AIC and BIC Model Comparison
-
-
-
-#### Figure S8-2. HMM AIC and BIC Comparison
-
-
-
-#### Figure S8-3. HMM Climatic Regimes
-
-
-
-#### Figure S8-4. Regime Distribution
-
-
-
-#### Figure S8-5. Regime Durations
-
-
-
-#### Figure S8-6. HMM Expected Durations
-
-
-
----
-
-### 14.8. Supplementary S9: Copula and Compound Event Analysis
-
-#### Figure S9-1. Copula Dependence Structures
-
-
-
-#### Figure S9-2. Dependence Analysis
-
-
-
-#### Figure S9-3. Compound Event Heatmap
-
-
-
-#### Figure S9-4. Copula Scatter Analysis
-
-
-
-#### Figure S9-5. Pseudo-observation Scatter Analysis
-
-
-
----
-
-### 14.9. Supplementary S10: Transfer Entropy
-
-#### Figure S10-1. Transfer Entropy Heatmap
-
-
-
-#### Figure S10-2. Transfer Entropy by Pathway
-
-
-
----
+![S10_02_TE_By_Pathway.png](./S10_02_TE_By_Pathway.png)
 
 ## 15. Numerical Output Files
 
