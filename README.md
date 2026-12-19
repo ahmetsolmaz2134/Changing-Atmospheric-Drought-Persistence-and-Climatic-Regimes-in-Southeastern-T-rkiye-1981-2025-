@@ -1,45 +1,74 @@
 # Changing Atmospheric Drought Persistence and Climatic Regimes in Southeastern Türkiye (1981–2025)
 
-<p align="center">
-  <strong>Atmospheric Drought Dynamics • Hydroclimatic Variability • Climatic Regime Shifts • Compound Climate Events</strong>
-</p>
+\<p align="center">
+&#x20; \<strong>ATMOSPHERIC DROUGHT • HYDROCLIMATIC VARIABILITY • CLIMATIC REGIME SHIFTS • COMPOUND EXTREMES\</strong>
+\</p>
 
-<p align="center">
-  <strong>Researcher: Ahmet Solmaz</strong><br>
-  Geography | Climatology | Environmental Research<br>
-  Study Period: 1981–2025 | Study Region: Southeastern Türkiye
-</p>
+\<p align="center">
+&#x20; \<strong>Researcher: Ahmet Solmaz\</strong>\<br>
+&#x20; Geography | Climatology | Environmental Research\<br>
+&#x20; Study Period: 1981–2025 | Study Region: Southeastern Türkiye\<br>
+&#x20; Primary Data Source: NASA POWER | Statistical Environment: R
+\</p>
 
 ---
 
-## 1. Research Background and Rationale
+## Abstract
 
-Drought is one of the most important hydroclimatic hazards affecting environmental systems, water resources, agricultural activities, and regional climate conditions. However, drought cannot be fully understood through precipitation deficits alone. Atmospheric evaporative demand, vapour pressure deficit, potential evapotranspiration, and changes in climatic water balance also play important roles in shaping drought development and persistence.
+Atmospheric drought is a multidimensional hydroclimatic phenomenon shaped by precipitation variability, atmospheric evaporative demand, temperature conditions, and changes in the climatic water balance. Assessing drought exclusively through precipitation-based indicators may therefore provide an incomplete representation of atmospheric drying processes.
 
-Southeastern Türkiye is a particularly important region for investigating these processes because of its semi-arid climatic characteristics, pronounced seasonal variability, and sensitivity to hydroclimatic fluctuations.
+This study investigates the temporal dynamics, persistence characteristics, and climatic regime variability of atmospheric drought across nine provinces in Southeastern Türkiye during 1981–2025. Daily meteorological data obtained from NASA POWER were processed into monthly analytical series. The research integrates precipitation-based and climatic water-balance-based drought indices with atmospheric dryness indicators, non-parametric trend tests, change-point detection, wavelet analysis, Hidden Markov Models, copula-based dependence modelling, and Transfer Entropy.
 
-Many conventional drought assessments primarily focus on precipitation-based indices. Although these indicators provide valuable information, they may not adequately represent the combined influence of precipitation variability and atmospheric drying conditions.
+The preliminary statistical results reveal statistically significant positive VPD trends in eight of the nine provinces and positive PET trends in all nine provinces. Pettitt analysis identifies significant structural changes in VPD in five provinces and in PET in five provinces. SPI-12 and SPEI-12 exhibit different regional change characteristics. Advanced modelling further identifies province-specific climatic regime persistence, compound-event dependence, and directional information-transfer patterns.
 
-This research was therefore designed to investigate whether atmospheric dryness, drought characteristics, and underlying climatic regimes have changed across Southeastern Türkiye over the 1981–2025 period.
+The principal contribution is an integrated regional framework that evaluates atmospheric dryness and drought dynamics beyond conventional precipitation-only assessments.
 
-The study adopts an integrated statistical framework combining conventional drought indices with advanced time-series analysis, change-point detection, regime modelling, nonlinear dependence analysis, and information-theoretic methods.
+---
 
-The central research question is:
+## 1. Research Background and Scientific Rationale
 
-**How have atmospheric drought dynamics, persistence characteristics, and climatic regimes evolved across Southeastern Türkiye between 1981 and 2025?**
+Drought is among the most important environmental hazards affecting water availability, agricultural production, ecosystem functioning, and regional socio-economic systems. Its development is influenced by the interaction of precipitation deficits, temperature variability, atmospheric moisture conditions, and evaporative demand.
+
+Conventional meteorological drought assessments frequently rely on precipitation-based indicators. The Standardized Precipitation Index (SPI), for example, provides a standardized representation of precipitation anomalies at different accumulation periods. However, precipitation alone does not fully describe the atmospheric conditions associated with drought intensification.
+
+Increasing atmospheric evaporative demand can influence the severity of hydroclimatic stress even when precipitation trends are weak or statistically insignificant. Vapour Pressure Deficit (VPD), potential evapotranspiration (PET), and climatic water balance therefore provide complementary information for understanding atmospheric dryness.
+
+Southeastern Türkiye represents an important geographical setting for investigating these interactions. The region experiences pronounced seasonal contrasts, semi-arid climatic characteristics in several areas, and considerable spatial variability in hydroclimatic conditions.
+
+Despite the importance of these processes, an assessment based solely on conventional drought indices may overlook changes in atmospheric dryness, temporal persistence, nonlinear dependence, and transitions between underlying climatic states.
+
+This research was developed to address this analytical gap.
+
+### Central Research Question
+
+**Have atmospheric drought characteristics, atmospheric evaporative demand, and underlying climatic regimes changed across Southeastern Türkiye between 1981 and 2025, and how do these changes differ between provinces?**
+
+### Research Hypotheses
+
+The research is structured around the following hypotheses:
+
+- **H1:** Atmospheric dryness indicators exhibit statistically significant temporal trends across the study region.
+- **H2:** Precipitation-based and climatic-water-balance-based drought indices provide related but non-identical information.
+- **H3:** Hydroclimatic variables exhibit statistically identifiable structural changes during the study period.
+- **H4:** Atmospheric drought conditions display temporal persistence and identifiable latent climatic regimes.
+- **H5:** Compound atmospheric conditions exhibit province-specific dependence structures.
+- **H6:** Directional information transfer between precipitation, atmospheric dryness, and drought indicators differs spatially.
+
+These hypotheses are examined through a comparative nine-province statistical framework.
 
 ---
 
 ## 2. Research Objectives
 
-The study has six principal objectives:
+The study has seven principal objectives:
 
-1. Examine long-term variability and trends in precipitation, temperature, atmospheric dryness, and potential evapotranspiration.
-2. Compare precipitation-based and climatic water-balance-based drought indicators.
-3. Identify statistically significant trends and structural change points in hydroclimatic variables.
-4. Investigate drought persistence and transitions between latent climatic regimes.
-5. Evaluate nonlinear dependence and the probability of compound atmospheric conditions.
-6. Explore directional information transfer between precipitation, atmospheric dryness, and drought indicators.
+1. Investigate long-term variability in precipitation, temperature, atmospheric dryness, and potential evapotranspiration.
+2. Compare SPI and SPEI at short-, medium-, and long-term accumulation periods.
+3. Identify statistically significant trends and estimate their magnitudes using non-parametric methods.
+4. Detect possible structural change points and evaluate pre-change and post-change conditions.
+5. Examine temporal persistence and latent climatic regimes through time-series and state-transition modelling.
+6. Investigate nonlinear dependence and compound atmospheric event probabilities.
+7. Explore directional information transfer between precipitation, VPD, and drought indicators.
 
 ---
 
@@ -47,380 +76,1021 @@ The study has six principal objectives:
 
 The research covers nine provinces in Southeastern Türkiye:
 
-- Adıyaman
-- Batman
-- Diyarbakır
-- Gaziantep
-- Kilis
-- Mardin
-- Siirt
-- Şırnak
-- Şanlıurfa
+| Province   | Abbreviation used in outputs |
+| ---------- | ---------------------------- |
+| Adıyaman   | Adiyaman                     |
+| Batman     | Batman                       |
+| Diyarbakır | Diyarbakir                   |
+| Gaziantep  | Gaziantep                    |
+| Kilis      | Kilis                        |
+| Mardin     | Mardin                       |
+| Siirt      | Siirt                        |
+| Şırnak     | Sirnak                       |
+| Şanlıurfa  | Sanliurfa                    |
 
-The nine-province framework enables a comparative assessment of spatial differences in atmospheric drought dynamics and hydroclimatic variability.
+The comparative design enables the investigation of regional differences in atmospheric dryness, drought behaviour, and climatic regime characteristics.
+
+The use of nine provinces also provides an opportunity to distinguish regional patterns from conditions observed at individual locations.
 
 ---
 
 ## 4. Data Source and Meteorological Variables
 
-The study uses meteorological data obtained from the **NASA Prediction of Worldwide Energy Resources (NASA POWER)** project.
+### 4.1. NASA POWER
 
-The analysis covers the period 1981–2025.
+The principal meteorological data source is the **NASA Prediction of Worldwide Energy Resources (NASA POWER)** project.
 
-| Variable | Description |
-|---|---|
-| T2M | Temperature at 2 metres |
-| T2M_MAX | Maximum temperature |
-| T2M_MIN | Minimum temperature |
-| PRECTOTCORR | Corrected precipitation |
-| RH2M | Relative humidity at 2 metres |
-| WS2M | Wind speed at 2 metres |
+The analysis covers the 1981–2025 period.
 
-Daily meteorological data are processed and aggregated into monthly analytical series.
+The meteorological variables used in the research include:
 
-Potential evapotranspiration (PET) is estimated using the Hargreaves–Samani method.
+| Variable    | Description                   | Analytical relevance                      |
+| ----------- | ----------------------------- | ----------------------------------------- |
+| T2M         | Temperature at 2 metres       | Thermal conditions                        |
+| T2M_MAX     | Maximum temperature           | Maximum thermal conditions                |
+| T2M_MIN     | Minimum temperature           | Minimum thermal conditions                |
+| PRECTOTCORR | Corrected precipitation       | Precipitation variability                 |
+| RH2M        | Relative humidity at 2 metres | Atmospheric moisture                      |
+| WS2M        | Wind speed at 2 metres        | Atmospheric conditions and PET estimation |
 
-NASA POWER provides gridded meteorological estimates. These data are therefore interpreted as spatially representative estimates rather than direct observations from conventional meteorological stations.
+Daily source data are processed and aggregated into monthly analytical series.
 
----
+### 4.2. Potential Evapotranspiration
 
-## 5. Statistical and Analytical Methodology
+Potential evapotranspiration is estimated using the Hargreaves–Samani method.
 
-The research combines conventional climatological techniques with advanced statistical approaches.
+PET is incorporated into the analysis to examine atmospheric evaporative demand and climatic water-balance conditions.
 
-### 5.1. Drought Indices
+### 4.3. Vapour Pressure Deficit
 
-- Standardized Precipitation Index (SPI-3, SPI-6, SPI-12)
-- Standardized Precipitation Evapotranspiration Index (SPEI-3, SPEI-6, SPEI-12)
-- SPI–SPEI comparative analysis
-- Drought duration and severity assessment
+VPD is used as an indicator of atmospheric dryness. It represents the difference between saturation vapour pressure and actual vapour pressure.
 
-### 5.2. Atmospheric Dryness and Climatic Water Balance
+Higher VPD values indicate a greater atmospheric demand for moisture and can provide information that is not captured by precipitation anomalies alone.
 
-- Vapour Pressure Deficit (VPD)
-- Potential Evapotranspiration (PET)
-- Climatic Water Balance (CWB)
-- VPD anomalies
-- High-VPD event frequency and duration
+### 4.4. Data Interpretation
 
-### 5.3. Trend and Structural Change Analysis
+NASA POWER provides gridded meteorological estimates rather than direct observations from conventional meteorological stations.
 
-- Mann–Kendall trend test
-- Modified Mann–Kendall test
-- Sen's slope estimator
-- Pettitt change-point test
-- Lag-1 autocorrelation analysis
-
-### 5.4. Advanced Time-Series and Regime Analysis
-
-- Continuous Wavelet Transform
-- Global Wavelet Spectrum
-- Hidden Markov Models (HMM)
-- Two-, three-, and four-state model comparisons
-- Akaike Information Criterion (AIC)
-- Bayesian Information Criterion (BIC)
-- Regime transition probabilities
-- Expected regime duration
-
-### 5.5. Nonlinear Dependence and Information Theory
-
-- Copula-based dependence modelling
-- Compound event probability estimation
-- Tail dependence assessment
-- Transfer Entropy
-- Directional information-transfer analysis
-
-Together, these methods provide a framework for examining temporal variability, persistence, structural changes, nonlinear dependence, and climatic regime dynamics.
+Consequently, the results are interpreted as analyses of NASA POWER-derived climatic estimates. Independent station-based validation would provide an additional assessment of data reliability.
 
 ---
 
-## 6. Main Research Findings
+## 5. Statistical and Analytical Framework
 
-The following findings summarize the preliminary statistical outputs obtained from the analysis.
+The research combines conventional climatological methods with advanced statistical approaches.
 
-### 6.1. Atmospheric Dryness: Increasing VPD
+### 5.1. Standardized Drought Indices
 
-A statistically significant positive VPD trend was identified in **eight of the nine provinces**.
+The drought assessment includes:
 
-This finding indicates that atmospheric dryness has increased across most of the study region during the analysis period.
+- SPI-3: Short-term precipitation variability.
+- SPI-6: Medium-term precipitation variability.
+- SPI-12: Long-term precipitation variability.
+- SPEI-3: Short-term climatic water-balance variability.
+- SPEI-6: Medium-term climatic water-balance variability.
+- SPEI-12: Long-term climatic water-balance variability.
 
-Potential evapotranspiration also exhibits statistically significant positive trends in all nine provinces.
+The comparison of SPI and SPEI is designed to investigate the extent to which precipitation anomalies and climatic water-balance anomalies provide similar or different drought signals.
 
-These results highlight the importance of considering atmospheric evaporative demand when investigating regional drought dynamics.
+### 5.2. Atmospheric Dryness and Water Balance
 
-### 6.2. SPI and SPEI: Different Perspectives on Drought
+The atmospheric and hydroclimatic assessment includes:
 
-The SPI-12 analysis identifies statistically significant positive trends in:
+- Vapour Pressure Deficit (VPD).
+- Potential Evapotranspiration (PET).
+- Climatic Water Balance (CWB).
+- VPD anomalies.
+- Monthly and seasonal VPD variability.
+- High-VPD event frequency and duration.
+- Precipitation–PET relationships.
 
-- Şanlıurfa
-- Siirt
-- Şırnak
+### 5.3. Non-parametric Trend Analysis
 
-In contrast, no statistically significant SPEI-12 trends were identified in the preliminary analysis.
+The trend assessment includes:
 
-The correlation between SPI and SPEI increases with the accumulation period:
+- Mann–Kendall trend test.
+- Modified Mann–Kendall procedure.
+- Kendall's tau.
+- Sen's slope estimator.
+- Lag-1 autocorrelation.
+- Autocorrelation-adjusted significance assessment.
 
-| Accumulation Period | Correlation Range |
-|---|---:|
-| 3 months | 0.790–0.873 |
-| 6 months | 0.873–0.929 |
-| 12 months | 0.915–0.950 |
+The Mann–Kendall test evaluates the direction and statistical significance of monotonic trends. Sen's slope estimates the magnitude of the trend without requiring a normally distributed series.
 
-These findings demonstrate that precipitation-based and climatic water-balance-based drought indicators provide related but not identical information.
+The Modified Mann–Kendall procedure is included to account for serial dependence where applicable.
 
-A positive SPI trend should not automatically be interpreted as evidence of increasing drought severity. It indicates a shift towards relatively more positive standardized precipitation conditions.
+### 5.4. Structural Change-Point Analysis
 
-### 6.3. Pettitt Change-Point Analysis
+The Pettitt test is applied to identify potential change points in hydroclimatic time series.
 
-Significant change points were identified in several hydroclimatic variables.
+The analysis also compares:
 
-| Variable | Provinces with Significant Change Points |
-|---|---|
-| VPD | Batman, Diyarbakır, Mardin, Siirt, Şırnak |
-| PET | Diyarbakır, Gaziantep, Kilis, Mardin, Şırnak |
-| SPI-12 | Batman, Siirt, Şırnak |
-| SPEI-12 | Siirt |
-| CWB | Siirt |
-| Precipitation | No significant changes identified |
+- Pre-change means.
+- Post-change means.
+- Pre-change and post-change medians.
+- Absolute differences.
+- Percentage differences.
+- Statistical significance of detected shifts.
 
-The results indicate that structural changes in atmospheric dryness and evaporative demand are not necessarily accompanied by statistically significant changes in precipitation.
+The estimated change year is not automatically interpreted as the exact beginning of a physical climate transition. It represents a statistically identified candidate change point within the analysed series.
 
-### 6.4. Hidden Markov Models and Climatic Regimes
+### 5.5. Wavelet Analysis
 
-Hidden Markov Models were applied to investigate latent climatic states and transitions between different hydroclimatic conditions.
+The wavelet component includes:
 
-The preliminary model comparisons indicate that four-state candidates produce lower AIC and BIC values than the two- and three-state candidates across the nine provinces.
+- Continuous Wavelet Transform.
+- Wavelet Power Spectrum (WPS).
+- Global Wavelet Spectrum (GWS).
+- Time-frequency variability assessment.
+- Comparison of dominant periodic components.
 
-Expected regime durations range approximately from 1.15 to 3.71 months.
+Wavelet analysis is used to investigate how variability is distributed across different temporal scales and whether periodic behaviour changes through time.
 
-However, selecting the final model requires additional assessment of model stability, state separation, initialization sensitivity, and physical interpretability. Lower information criteria alone do not establish that the most complex model is necessarily the most appropriate.
+### 5.6. Hidden Markov Models
 
-### 6.5. Copula Analysis and Compound Atmospheric Conditions
+Hidden Markov Models are used to investigate latent climatic regimes.
 
-Copula-based modelling was used to investigate dependence structures and compound atmospheric conditions.
+The model comparison includes:
 
-The preliminary results indicate that Kilis has the highest estimated compound-event enhancement, approximately 5.49 at the examined 2% tail threshold.
+- Two-state models.
+- Three-state models.
+- Four-state models.
+- Akaike Information Criterion (AIC).
+- Bayesian Information Criterion (BIC).
+- Regime transition probabilities.
+- Expected regime durations.
+- Regime frequency distributions.
 
-This result suggests that the dependence structure of compound atmospheric conditions differs between provinces.
+HMM states are statistical latent states. Their physical interpretation requires examination of the meteorological characteristics associated with each state.
 
-### 6.6. Transfer Entropy and Directional Information Transfer
+### 5.7. Copula-Based Dependence Analysis
 
-Transfer Entropy was used to explore directional information transfer between precipitation, VPD, and drought indicators.
+Copula modelling is applied to investigate nonlinear dependence structures and compound atmospheric conditions.
 
-Significant precipitation-to-VPD information transfer was identified in:
+The analysis includes:
 
-- Gaziantep
-- Kilis
-- Şanlıurfa
+- Copula family comparison.
+- Kendall's tau.
+- Spearman's rank correlation.
+- Joint probability estimation.
+- Tail-threshold analysis.
+- Compound-event enhancement estimates.
 
-Significant VPD-to-drought information transfer was identified in:
+### 5.8. Transfer Entropy
 
-- Kilis
+Transfer Entropy is used to investigate directional information transfer between:
 
-These findings provide an information-theoretic perspective on the relationships between atmospheric moisture conditions and drought dynamics.
+- Precipitation and VPD.
+- VPD and drought indicators.
 
-Transfer Entropy indicates directional information transfer; it does not independently establish physical causation.
+The analysis evaluates whether the information contained in one variable improves the description of another variable's temporal behaviour.
+
+Transfer Entropy is interpreted as directional statistical information transfer, not as definitive evidence of physical causation.
 
 ---
 
-## 7. Complete Research Figure Gallery
+## 6. Main Quantitative Results
 
-The following figures provide the visual outputs of the research. All images are linked using relative repository paths.
+This section reports numerical findings extracted from the repository's CSV outputs. Statistical significance is evaluated at the 0.05 level unless otherwise stated.
 
-### 7.1. Drought Indices and Regional Comparisons
+### 6.1. VPD Trend Analysis
 
-**SPI-3: Spatially Comparative Temporal Behaviour**
+The Mann–Kendall and Sen's slope results identify statistically significant positive VPD trends in eight of the nine provinces.
 
-![SPI-3](./01_SPI3_9provinces.png)
+| Province   | Kendall's tau | Sen's slope (kPa/year) |  p-value | Result               |
+| ---------- | ------------: | ---------------------: | -------: | -------------------- |
+| Adıyaman   |        0.2242 |               0.002702 |  0.03063 | Significant increase |
+| Batman     |        0.3636 |               0.004983 | 0.000445 | Significant increase |
+| Diyarbakır |        0.3293 |               0.004857 | 0.001477 | Significant increase |
+| Gaziantep  |        0.2687 |               0.003868 | 0.009533 | Significant increase |
+| Kilis      |        0.1737 |               0.002882 |  0.09437 | Not significant      |
+| Mardin     |        0.3535 |               0.004748 | 0.000640 | Significant increase |
+| Şanlıurfa  |        0.2242 |               0.003484 |  0.03063 | Significant increase |
+| Siirt      |        0.3636 |               0.004226 | 0.000445 | Significant increase |
+| Şırnak     |        0.3960 |               0.004799 | 0.000131 | Significant increase |
 
-**SPI and SPEI Distribution Comparison**
+**Principal finding:** Eight provinces exhibit statistically significant positive VPD trends. Kilis is the only province where the estimated positive trend does not reach the 0.05 significance threshold.
 
-![SPI-SPEI Boxplot](./01_SPI_SPEI_Box.png)
+The estimated Sen's slopes range from approximately 0.00270 to 0.00498 kPa/year.
 
-**SPI-6: Medium-Term Drought Variability**
+The strongest estimated VPD trend occurs in Batman, while Şırnak exhibits the highest Kendall's tau and the smallest p-value among the nine provinces.
 
-![SPI-6](./02_SPI6_9provinces.png)
+These findings indicate a widespread increase in atmospheric dryness in the NASA POWER-derived series.
 
-**SPI–SPEI Comparative Heatmap**
+### 6.2. Potential Evapotranspiration Trends
 
-![SPI-SPEI Heatmap](./02_SPI_SPEI_Heat.png)
+PET exhibits statistically significant positive trends in all nine provinces.
 
-**SPI-12: Long-Term Drought Variability**
+| Province   | Sen's slope (annual PET units/year) |  p-value |
+| ---------- | ----------------------------------: | -------: |
+| Adıyaman   |                              1.5813 |  0.01194 |
+| Batman     |                              1.8041 |  0.00323 |
+| Diyarbakır |                              1.9130 |  0.00267 |
+| Gaziantep  |                              2.3034 | 0.000356 |
+| Kilis      |                              2.0467 |  0.00169 |
+| Mardin     |                              2.0171 | 0.000356 |
+| Şanlıurfa  |                              1.5390 |  0.01840 |
+| Siirt      |                              1.4827 |  0.00499 |
+| Şırnak     |                              2.0321 | 0.000194 |
 
-![SPI-12](./03_SPI12_9provinces.png)
+**Principal finding:** All nine provinces show statistically significant positive PET trends.
 
-**VPD Distribution Across the Study Region**
+The estimated Sen's slopes range from approximately 1.48 to 2.30 annual PET units per year. The largest estimated slope is observed in Gaziantep.
 
-![VPD Boxplot](./03_VPD_Box.png)
+The PET results provide an important complementary perspective to precipitation-based drought assessment. They indicate increasing potential atmospheric water demand in the analysed series.
 
-**Comparative Drought Metrics**
+### 6.3. SPI-12 Trend Results
 
-![Drought Metrics](./04_Drought_Metrics_9provinces.png)
+The SPI-12 trend analysis identifies statistically significant positive trends in three provinces.
 
-**VPD Trend Analysis**
+| Province  | Kendall's tau | Sen's slope/year | p-value |
+| --------- | ------------: | ---------------: | ------: |
+| Şanlıurfa |        0.2040 |          0.02046 | 0.04927 |
+| Siirt     |        0.2525 |          0.02954 | 0.01486 |
+| Şırnak    |        0.2727 |          0.02756 | 0.00850 |
 
-![VPD Trend](./04_VPD_Trend.png)
+No statistically significant SPI-12 trends are identified in the other six provinces.
 
-**Drought Duration and Severity**
+A positive SPI-12 trend indicates a shift towards relatively more positive standardized precipitation conditions. It should not be interpreted as evidence of increasing drought severity.
 
-![Duration and Severity](./05_Duration_Severity.png)
+### 6.4. Climatic Water Balance Trends
 
-**Long-Term SPI-12 Regional Comparison**
+The trend analysis does not identify statistically significant CWB trends in the nine provinces at the 0.05 level.
 
-![SPI-12 Heatmap](./05_SPI12_Heatmap_9provinces.png)
+This result is important because the positive PET trends do not automatically translate into statistically significant monotonic trends in the calculated climatic water-balance series.
 
-### 7.2. Climatic Regimes and State Transitions
-
-**Hidden Markov Model Regimes**
-
-![HMM Regimes](./06_HMM_Regimes.png)
-
-**Distribution of Identified Climatic Regimes**
-
-![HMM Share](./07_HMM_Share.png)
-
-### 7.3. Compound Events and Statistical Relationships
-
-**Copula-Based Compound Event Analysis**
-
-![Copula Compound Events](./08_Copula_Compound.png)
-
-**Directional Information and Coupling Structure**
-
-![Coupling Matrix](./09_Coupling_Matrix.png)
-
-### 7.4. Integrated Research Synthesis
-
-**Integrated Hydroclimatic Synthesis**
-
-![Integrated Synthesis](./10_Synthesis_Z.png)
-
-**Additional Research Output**
-
-![Additional Figure](./12.png)
+The different behaviour of PET, precipitation, and CWB demonstrates the importance of evaluating individual hydroclimatic components rather than assuming that one variable determines the behaviour of the entire system.
 
 ---
 
-## 8. Additional Statistical Outputs
+## 7. Pettitt Change-Point Results
 
-The repository also includes supplementary figures and numerical outputs associated with the following analytical stages:
+### 7.1. VPD Structural Changes
 
-- SPI and SPEI comparative analysis
-- Atmospheric dryness and VPD dynamics
-- Trend and change-point analysis
-- Wavelet power spectra
-- Hidden Markov Model comparisons
-- Climatic regime durations and transitions
-- Copula dependence structures
-- Transfer Entropy analysis
+The Pettitt test identifies statistically significant VPD change points in five provinces.
 
-These supplementary outputs should be interpreted together with the main figure gallery and the numerical result files.
+| Province   | Estimated change year | Pettitt p-value | Pre-change mean (kPa) | Post-change mean (kPa) | Mean shift |
+| ---------- | --------------------: | --------------: | --------------------: | ---------------------: | ---------: |
+| Batman     |                  2004 |         0.01588 |                1.8198 |                 1.9495 |     +7.13% |
+| Diyarbakır |                  2004 |         0.02748 |                1.8019 |                 1.9306 |     +7.14% |
+| Mardin     |                  1997 |         0.00888 |                1.7973 |                 1.9324 |     +7.52% |
+| Siirt      |                  1997 |         0.01958 |                1.6436 |                 1.7585 |     +6.99% |
+| Şırnak     |                  1997 |         0.00444 |                1.6908 |                 1.8236 |     +7.85% |
 
----
+The remaining four provinces do not exhibit statistically significant Pettitt change points for VPD at the 0.05 level.
 
-## 9. Numerical Results and Reproducibility
+**Principal finding:** The detected VPD change points are concentrated in the late 1990s and early 2000s. All five significant shifts are upward.
 
-The repository contains the following CSV outputs:
+Şırnak exhibits the largest relative mean increase among these five provinces, approximately 7.85%.
 
-| File | Analytical Content |
-|---|---|
-| `S3_SPI_vs_SPEI_Summary.csv` | SPI–SPEI comparison |
-| `S4_High_VPD_Spells.csv` | High-VPD event characteristics |
-| `S4_VPD_Summary_9provinces.csv` | Regional VPD summaries |
-| `S5_Trend_Analysis_Summary.csv` | Trend statistics |
-| `S6_Pettitt_Regime_Shift_Summary.csv` | Change-point results |
-| `S7_Global_Wavelet_Spectrum.csv` | Global wavelet results |
-| `S8_AIC_BIC.csv` | Model comparison |
-| `S8_Durations.csv` | Regime duration outputs |
-| `S8_HMM_AIC_BIC.csv` | HMM model comparison |
-| `S8_HMM_Expected_Durations.csv` | Expected regime durations |
-| `S8_Transitions.csv` | Regime transition probabilities |
-| `S9_Compound_Probabilities.csv` | Compound event probabilities |
-| `S9_Copula_Families.csv` | Copula model results |
-| `S10_Transfer_Entropy.csv` | Transfer Entropy outputs |
-| `S11_Master_Comparison.csv` | Integrated comparative results |
+### 7.2. PET Structural Changes
 
-The numerical files provide supporting evidence for the statistical findings and enable further examination of the regional differences.
+Significant PET change points are identified in five provinces.
 
----
+| Province   | Estimated change year | Pettitt p-value | Mean shift |
+| ---------- | --------------------: | --------------: | ---------: |
+| Diyarbakır |                  2004 |         0.03570 |     +2.92% |
+| Gaziantep  |                  2005 |         0.01479 |     +3.18% |
+| Kilis      |                  2005 |         0.02246 |     +2.92% |
+| Mardin     |                  1998 |         0.01282 |     +2.95% |
+| Şırnak     |                  1997 |         0.01588 |     +2.88% |
 
-## 10. Scientific Contribution and Research Significance
+The remaining four provinces do not exhibit statistically significant PET change points at the 0.05 level.
 
-The main contribution of this research is the integration of multiple statistical perspectives into a regional assessment of atmospheric drought and climatic regime dynamics.
+All five statistically significant PET shifts are upward.
 
-Rather than treating drought exclusively as a precipitation-deficit phenomenon, the research evaluates atmospheric dryness, evaporative demand, climatic water balance, and drought indicators within a common analytical framework.
+### 7.3. Precipitation Structural Changes
 
-The methodological contribution is based on combining:
+The Pettitt test does not identify statistically significant precipitation change points in any of the nine provinces at the 0.05 level.
 
-1. Classical non-parametric trend analysis.
-2. Structural change-point detection.
-3. Wavelet-based time-frequency analysis.
-4. Hidden Markov Models for latent climatic regimes.
-5. Copula modelling for nonlinear dependence and compound events.
-6. Transfer Entropy for directional information-transfer analysis.
+This does not mean precipitation remained constant. It means that the applied test did not identify a statistically significant single change point in the annual precipitation series.
 
-This integrated framework provides a broader understanding of hydroclimatic variability and offers a methodological basis for future research on atmospheric drought, climate extremes, and regional climate-risk assessment.
+### 7.4. SPI-12 Structural Changes
 
-The comparative nine-province design also makes it possible to identify differences that may remain hidden in analyses based on a single meteorological location.
+Significant SPI-12 change points are identified in:
 
----
+| Province | Change year | Pettitt p-value |
+| -------- | ----------: | --------------: |
+| Batman   |        2000 |         0.04600 |
+| Siirt    |        2000 |         0.00297 |
+| Şırnak   |        2000 |         0.00151 |
 
-## 11. Limitations and Interpretation
+The estimated shifts are upward in all three provinces.
 
-Several limitations should be considered when interpreting the results:
+### 7.5. SPEI-12 Structural Changes
 
-- NASA POWER data are gridded estimates and may differ from station-based observations.
-- Independent station validation would strengthen the assessment of data reliability.
-- PET estimates depend on the selected estimation method.
-- HMM model complexity must be evaluated alongside stability and physical interpretability.
-- Copula results depend on the selected dependence structure and parameter estimation.
-- Transfer Entropy identifies directional information transfer but does not prove physical causation.
-- Statistical significance does not necessarily imply practical or environmental significance.
+The Pettitt analysis identifies one statistically significant SPEI-12 change point:
 
-These limitations are important for maintaining methodological transparency and ensuring that the findings are interpreted within the scope of the available data.
+| Province | Change year | Pettitt p-value |
+| -------- | ----------: | --------------: |
+| Siirt    |        2000 |         0.04895 |
+
+The remaining provinces do not exhibit statistically significant SPEI-12 change points at the 0.05 level.
+
+### 7.6. Climatic Water Balance Structural Changes
+
+A statistically significant CWB change point is identified in Siirt:
+
+| Province | Change year | Pettitt p-value |
+| -------- | ----------: | --------------: |
+| Siirt    |        2000 |         0.04600 |
+
+This result indicates that Siirt exhibits a statistically identifiable structural change in the analysed CWB series.
 
 ---
 
-## 12. Conclusion
+## 8. SPI–SPEI Comparative Results
 
-This research investigates atmospheric drought dynamics and climatic regime variability across nine provinces in Southeastern Türkiye during 1981–2025.
+The relationship between SPI and SPEI was examined at three accumulation periods.
 
-The preliminary results reveal widespread increases in atmospheric dryness and potential evapotranspiration, alongside regional differences in drought-index trends and structural change points.
+### 8.1. Correlation Results
 
-The application of wavelet analysis, Hidden Markov Models, copula modelling, and Transfer Entropy extends the assessment beyond conventional drought trend analysis.
+| Accumulation period | Minimum correlation | Maximum correlation |
+| ------------------- | ------------------: | ------------------: |
+| 3 months            |              0.7899 |              0.8734 |
+| 6 months            |              0.8728 |              0.9288 |
+| 12 months           |              0.9153 |              0.9501 |
 
-The findings emphasize that regional drought dynamics should be evaluated through the combined behaviour of precipitation, atmospheric evaporative demand, and climatic regime variability.
+The strongest 3-month correlation is observed in Siirt (r = 0.8734).
 
-The research provides a comparative and statistically integrated perspective that may contribute to future studies in climatology, hydroclimatology, and environmental risk assessment.
+The strongest 6-month correlation is observed in Diyarbakır (r = 0.9288).
+
+The strongest 12-month correlation is also observed in Diyarbakır (r = 0.9501).
+
+The lowest correlation at all three accumulation periods is observed in Şanlıurfa.
+
+### 8.2. Interpretation
+
+The correlation between SPI and SPEI generally increases as the accumulation period becomes longer.
+
+This suggests that precipitation-based and climatic-water-balance-based drought indicators share a stronger long-term signal than short-term variability.
+
+However, high correlation does not mean that SPI and SPEI are interchangeable. Their underlying formulations represent different aspects of hydroclimatic variability.
+
+The comparison therefore supports the use of both indicators in regional drought assessment.
 
 ---
 
-## 13. Researcher
+## 9. VPD Distribution and High-VPD Events
+
+The VPD summary outputs provide information on mean atmospheric dryness and high-VPD event characteristics.
+
+### 9.1. Mean VPD by Province
+
+| Province   | Mean VPD (kPa) |
+| ---------- | -------------: |
+| Adıyaman   |         1.2255 |
+| Gaziantep  |         1.6833 |
+| Siirt      |         1.7151 |
+| Kilis      |         1.7242 |
+| Şırnak     |         1.7734 |
+| Diyarbakır |         1.8620 |
+| Batman     |         1.8803 |
+| Mardin     |         1.8813 |
+| Şanlıurfa  |         2.0514 |
+
+Şanlıurfa exhibits the highest mean VPD (2.0514 kPa), while Adıyaman exhibits the lowest mean VPD (1.2255 kPa).
+
+This difference demonstrates substantial regional variability in atmospheric dryness.
+
+### 9.2. High-VPD Event Characteristics
+
+The VPD summary identifies 60 high-VPD months for each province, corresponding to 11.11% of the 540-month analysis period.
+
+| Province   | Number of events | Mean duration (months) | Maximum duration (months) |
+| ---------- | ---------------: | ---------------------: | ------------------------: |
+| Adıyaman   |               45 |                   1.33 |                         4 |
+| Batman     |               47 |                   1.28 |                         3 |
+| Diyarbakır |               45 |                   1.33 |                         4 |
+| Gaziantep  |               48 |                   1.25 |                         4 |
+| Kilis      |               47 |                   1.28 |                         6 |
+| Mardin     |               46 |                   1.30 |                         4 |
+| Şanlıurfa  |               47 |                   1.28 |                         3 |
+| Siirt      |               46 |                   1.30 |                         4 |
+| Şırnak     |               42 |                   1.43 |                         5 |
+
+Kilis exhibits the longest maximum high-VPD event duration, reaching six months.
+
+Şırnak has the longest mean event duration, approximately 1.43 months.
+
+These results describe the temporal characteristics of high-VPD events under the threshold definition used in the analysis. They should not be interpreted as equivalent to drought-event durations derived from SPI or SPEI.
+
+---
+
+## 10. Hidden Markov Models and Climatic Regimes
+
+### 10.1. Model Comparison
+
+Two-, three-, and four-state Hidden Markov Models were compared using AIC and BIC.
+
+The four-state candidate produced lower AIC and BIC values than the two- and three-state candidates in all nine provinces.
+
+| Province   | AIC: 2 states | AIC: 3 states | AIC: 4 states | Lowest AIC |
+| ---------- | ------------: | ------------: | ------------: | ---------- |
+| Adıyaman   |       -189.37 |       -281.30 |       -352.03 | 4 states   |
+| Batman     |       -175.94 |       -272.23 |       -350.56 | 4 states   |
+| Diyarbakır |       -194.35 |       -285.72 |       -357.65 | 4 states   |
+| Gaziantep  |       -182.72 |       -289.51 |       -356.78 | 4 states   |
+| Kilis      |       -185.19 |       -276.37 |       -350.77 | 4 states   |
+| Mardin     |       -185.13 |       -283.04 |       -354.58 | 4 states   |
+| Şanlıurfa  |       -167.83 |       -271.21 |       -337.37 | 4 states   |
+| Siirt      |       -171.75 |       -271.99 |       -369.47 | 4 states   |
+| Şırnak     |       -169.38 |       -273.55 |       -357.82 | 4 states   |
+
+The same ordering is observed in the BIC comparisons.
+
+These results indicate that the four-state candidate provides the lowest information criteria among the tested models.
+
+Nevertheless, model complexity must be considered carefully. A lower AIC or BIC does not independently prove that a more complex model is physically superior. State separation, convergence, initialization sensitivity, and interpretability should also be assessed before selecting a final model.
+
+### 10.2. Expected Regime Durations
+
+The four-state HMM outputs provide province-specific expected regime durations.
+
+The shortest expected duration is approximately 1.16 months for Mardin's first regime.
+
+The longest expected duration is approximately 3.71 months for Siirt's fourth regime.
+
+Selected results include:
+
+| Province   | Regime | Expected duration (months) |
+| ---------- | -----: | -------------------------: |
+| Adıyaman   |      2 |                       3.25 |
+| Batman     |      2 |                       2.64 |
+| Diyarbakır |      3 |                       2.84 |
+| Gaziantep  |      2 |                       2.69 |
+| Kilis      |      4 |                       3.39 |
+| Mardin     |      2 |                       2.76 |
+| Şanlıurfa  |      1 |                       2.62 |
+| Siirt      |      4 |                       3.71 |
+| Şırnak     |      1 |                       2.76 |
+
+The expected durations indicate that the persistence of latent statistical states varies considerably between provinces and regimes.
+
+These state labels are statistical identifiers. Their interpretation as wet, dry, or transitional regimes requires examination of the meteorological distributions associated with each state.
+
+### 10.3. Regime Transition Probabilities
+
+The transition matrices provide information on the probability of remaining in or moving between latent states.
+
+For example:
+
+- Kilis exhibits a State 4 self-transition probability of approximately 0.705.
+- Siirt exhibits a State 4 self-transition probability of approximately 0.730.
+- Mardin exhibits a State 2 self-transition probability of approximately 0.638.
+- Diyarbakır exhibits a State 3 self-transition probability of approximately 0.648.
+- Şanlıurfa exhibits a State 1 self-transition probability of approximately 0.619.
+
+These values indicate differences in the persistence of individual latent states.
+
+They should be interpreted as transition probabilities within the fitted HMM rather than direct probabilities of a physically defined drought event.
+
+---
+
+## 11. Copula Analysis and Compound Atmospheric Conditions
+
+### 11.1. Compound Event Probability
+
+Copula-based modelling was used to estimate the dependence structure and joint probability of compound atmospheric conditions.
+
+The analysis evaluates three tail thresholds: 10%, 5%, and 2%.
+
+At the 2% threshold, the estimated results are:
+
+| Province   | Joint probability | Enhancement estimate |
+| ---------- | ----------------: | -------------------: |
+| Adıyaman   |          0.000549 |                1.372 |
+| Batman     |          0.000449 |                1.123 |
+| Diyarbakır |          0.000455 |                1.138 |
+| Gaziantep  |          0.000768 |                1.921 |
+| Kilis      |          0.002194 |                5.486 |
+| Mardin     |          0.000459 |                1.147 |
+| Şanlıurfa  |          0.000576 |                1.441 |
+| Siirt      |          0.000448 |                1.120 |
+| Şırnak     |          0.000454 |                1.134 |
+
+Kilis exhibits the largest estimated compound-event enhancement at the 2% threshold, approximately 5.486.
+
+Gaziantep exhibits the second-largest estimate, approximately 1.921.
+
+These estimates suggest that compound-event dependence differs substantially between provinces.
+
+The enhancement values are model-based estimates and should not be interpreted as direct observed increases in event frequency. Their interpretation depends on the marginal distributions, copula specification, and reference probability used in the calculation.
+
+### 11.2. Copula Family Selection
+
+The selected copula families differ across the study region.
+
+| Province   | Selected family     |
+| ---------- | ------------------- |
+| Adıyaman   | Rotated Gumbel 270° |
+| Batman     | Rotated Clayton 90° |
+| Diyarbakır | Rotated Clayton 90° |
+| Gaziantep  | Gaussian            |
+| Kilis      | Rotated Gumbel 90°  |
+| Mardin     | Rotated Clayton 90° |
+| Şanlıurfa  | Rotated Gumbel 270° |
+| Siirt      | Rotated Clayton 90° |
+| Şırnak     | Rotated Clayton 90° |
+
+The variation in selected copula families indicates that a single dependence structure may not adequately represent all provinces.
+
+---
+
+## 12. Transfer Entropy and Directional Information Transfer
+
+Transfer Entropy was applied to investigate two pathways:
+
+1. Precipitation → VPD
+2. VPD → Drought
+
+### 12.1. Statistically Significant Results
+
+| Province  | Information pathway | TE (bits) | p-value | Significance |
+| --------- | ------------------- | --------: | ------: | ------------ |
+| Gaziantep | Precipitation → VPD |   0.05367 |    0.04 | Significant  |
+| Kilis     | Precipitation → VPD |   0.06015 |    0.02 | Significant  |
+| Şanlıurfa | Precipitation → VPD |   0.07843 |    0.04 | Significant  |
+| Kilis     | VPD → Drought       |   0.03049 |    0.02 | Significant  |
+
+The remaining tested pathways do not reach the 0.05 significance threshold.
+
+### 12.2. Interpretation
+
+The strongest estimated precipitation-to-VPD information transfer occurs in Şanlıurfa (0.07843 bits).
+
+Kilis is the only province in which both examined pathways are statistically significant:
+
+- Precipitation → VPD: 0.06015 bits, p = 0.02.
+- VPD → Drought: 0.03049 bits, p = 0.02.
+
+This result identifies Kilis as a particularly interesting location for further investigation of the statistical relationships between precipitation variability, atmospheric dryness, and drought indicators.
+
+Transfer Entropy is an information-theoretic measure. It does not independently establish physical causation or rule out the influence of unobserved variables.
+
+---
+
+## 13. Integrated Regional Comparison
+
+The master comparison file provides a consolidated overview of drought and atmospheric dryness characteristics.
+
+Selected values from the integrated comparison are shown below.
+
+| Province   | Mean VPD (kPa) | Maximum drought spell (months) | Cumulative severity |
+| ---------- | -------------: | -----------------------------: | ------------------: |
+| Adıyaman   |         1.2255 |                             14 |               40.58 |
+| Batman     |         1.8803 |                             15 |               41.88 |
+| Diyarbakır |         1.8620 |                             14 |               41.80 |
+| Gaziantep  |         1.6833 |                             14 |               41.32 |
+| Kilis      |         1.7242 |                             25 |               41.43 |
+| Mardin     |         1.8813 |                             19 |               42.56 |
+| Şanlıurfa  |         2.0514 |                             18 |               44.83 |
+| Siirt      |         1.7151 |                             19 |               40.27 |
+| Şırnak     |         1.7734 |                             19 |               40.97 |
+
+Within this integrated output:
+
+- Şanlıurfa has the highest mean VPD.
+- Kilis has the longest maximum drought spell, at 25 months.
+- Şanlıurfa has the highest cumulative severity value in the master comparison.
+- Siirt has the lowest cumulative severity value in the same output.
+
+The drought spell and cumulative severity metrics are interpreted according to the definitions used in the master comparison file. They should not be treated as interchangeable with high-VPD event duration or HMM expected regime duration.
+
+---
+
+## 14. Complete Research Figure Gallery
+
+All PNG figures currently present in the repository are included below. The relative paths refer to files in the repository root.
+
+### 14.1. Main Drought and Regional Comparison Figures
+
+#### Figure 1. SPI-3 Across Nine Provinces
+
+
+
+#### Figure 2. SPI–SPEI Distribution Comparison
+
+
+
+#### Figure 3. SPI-6 Across Nine Provinces
+
+
+
+#### Figure 4. SPI–SPEI Comparative Heatmap
+
+
+
+#### Figure 5. SPI-12 Across Nine Provinces
+
+
+
+#### Figure 6. VPD Distribution
+
+
+
+#### Figure 7. Drought Metrics Across Nine Provinces
+
+
+
+#### Figure 8. VPD Trend Analysis
+
+
+
+#### Figure 9. Drought Duration and Severity
+
+
+
+#### Figure 10. SPI-12 Regional Heatmap
+
+
+
+#### Figure 11. HMM Climatic Regimes
+
+
+
+#### Figure 12. HMM Regime Shares
+
+
+
+#### Figure 13. Copula-Based Compound Events
+
+
+
+#### Figure 14. Integrated Coupling Matrix
+
+
+
+#### Figure 15. Integrated Hydroclimatic Synthesis
+
+
+
+#### Figure 16. Additional Integrated Output
+
+
+
+---
+
+### 14.2. Supplementary S3: PET, Water Balance, and SPI–SPEI Analysis
+
+#### Figure S3-1. PET and Precipitation
+
+
+
+#### Figure S3-2. Climatic Water Balance
+
+
+
+#### Figure S3-3. SPEI-3 Across Nine Provinces
+
+
+
+#### Figure S3-4. SPEI-6 Across Nine Provinces
+
+
+
+#### Figure S3-5. SPEI-12 Across Nine Provinces
+
+
+
+#### Figure S3-6. SPI-12 versus SPEI-12
+
+
+
+#### Figure S3-7. SPI–SPEI Correlation Analysis
+
+
+
+---
+
+### 14.3. Supplementary S4: Atmospheric Dryness and VPD Dynamics
+
+#### Figure S4-1. Monthly VPD Trajectories
+
+
+
+#### Figure S4-2. Deseasonalized VPD Anomalies
+
+
+
+#### Figure S4-3. Annual VPD Anomaly Heatmap
+
+
+
+#### Figure S4-4. High-VPD Frequency and Duration
+
+
+
+#### Figure S4-5. Seasonal VPD Distribution
+
+
+
+#### Figure S4-6. Monthly VPD Climatology and Interquartile Range
+
+
+
+---
+
+### 14.4. Supplementary S5: Trend and Persistence Diagnostics
+
+#### Figure S5-1. Lag-1 Autocorrelation Heatmap
+
+
+
+#### Figure S5-2. Mann–Kendall Tau Heatmap
+
+
+
+#### Figure S5-3. Sen's Slope Dot Plot
+
+
+
+#### Figure S5-4. Mann–Kendall versus Modified Mann–Kendall P-values
+
+
+
+---
+
+### 14.5. Supplementary S6: Pettitt Change-Point Analysis
+
+#### Figure S6-1. Pettitt Change-Point Heatmap
+
+
+
+#### Figure S6-2. Pre-change versus Post-change Mean Values
+
+
+
+#### Figure S6-3. SPEI-12 Structural Changes
+
+
+
+#### Figure S6-4. VPD Structural Changes
+
+
+
+#### Figure S6-5. Climatic Water Balance Structural Changes
+
+
+
+---
+
+### 14.6. Supplementary S7: Wavelet Analysis
+
+#### Figure S7-1. Global Wavelet Spectrum of Precipitation
+
+
+
+#### Figure S7-2. Global Wavelet Spectrum of SPEI-12
+
+
+
+#### Figure S7-3. Global Wavelet Spectrum of SPI-12
+
+
+
+#### Figure S7-4. Global Wavelet Spectrum of VPD
+
+
+
+#### Figure S7-5. Wavelet Power Spectrum of Precipitation
+
+
+
+#### Figure S7-6. Wavelet Power Spectrum of SPEI-12
+
+
+
+#### Figure S7-7. Wavelet Power Spectrum of SPI-12
+
+
+
+#### Figure S7-8. Wavelet Power Spectrum of VPD
+
+
+
+---
+
+### 14.7. Supplementary S8: Hidden Markov Models
+
+#### Figure S8-1. AIC and BIC Model Comparison
+
+
+
+#### Figure S8-2. HMM AIC and BIC Comparison
+
+
+
+#### Figure S8-3. HMM Climatic Regimes
+
+
+
+#### Figure S8-4. Regime Distribution
+
+
+
+#### Figure S8-5. Regime Durations
+
+
+
+#### Figure S8-6. HMM Expected Durations
+
+
+
+---
+
+### 14.8. Supplementary S9: Copula and Compound Event Analysis
+
+#### Figure S9-1. Copula Dependence Structures
+
+
+
+#### Figure S9-2. Dependence Analysis
+
+
+
+#### Figure S9-3. Compound Event Heatmap
+
+
+
+#### Figure S9-4. Copula Scatter Analysis
+
+
+
+#### Figure S9-5. Pseudo-observation Scatter Analysis
+
+
+
+---
+
+### 14.9. Supplementary S10: Transfer Entropy
+
+#### Figure S10-1. Transfer Entropy Heatmap
+
+
+
+#### Figure S10-2. Transfer Entropy by Pathway
+
+
+
+---
+
+## 15. Numerical Output Files
+
+The repository includes CSV files containing the statistical results and supporting numerical outputs.
+
+| File                                  | Description                                                        |
+| ------------------------------------- | ------------------------------------------------------------------ |
+| `S3_SPI_vs_SPEI_Summary.csv`          | SPI–SPEI correlations and RMSE values                              |
+| `S4_High_VPD_Spells.csv`              | High-VPD event records                                             |
+| `S4_VPD_Summary_9provinces.csv`       | VPD summaries for nine provinces                                   |
+| `S5_Trend_Analysis_Summary.csv`       | Mann–Kendall, Modified MK, Sen's slope and autocorrelation results |
+| `S6_Pettitt_Regime_Shift_Summary.csv` | Pettitt change points and pre/post comparisons                     |
+| `S7_Global_Wavelet_Spectrum.csv`      | Global wavelet spectrum numerical outputs                          |
+| `S8_AIC_BIC.csv`                      | Model comparison results                                           |
+| `S8_Durations.csv`                    | Regime duration outputs                                            |
+| `S8_HMM_AIC_BIC.csv`                  | HMM AIC and BIC results                                            |
+| `S8_HMM_Expected_Durations.csv`       | Expected regime durations                                          |
+| `S8_Transitions.csv`                  | Regime transition probabilities                                    |
+| `S9_Compound_Probabilities.csv`       | Compound event probability estimates                               |
+| `S9_Copula_Families.csv`              | Selected copula families and dependence statistics                 |
+| `S10_Transfer_Entropy.csv`            | Transfer Entropy estimates and significance                        |
+| `S11_Master_Comparison.csv`           | Integrated nine-province comparison                                |
+
+The CSV files are provided to support transparent examination of the reported findings.
+
+---
+
+## 16. Scientific Contribution and Originality
+
+The principal contribution of this research is the development of an integrated statistical framework for examining atmospheric drought dynamics across a multi-province region.
+
+The study moves beyond a conventional precipitation-only approach by jointly evaluating precipitation anomalies, atmospheric dryness, potential evapotranspiration, climatic water balance, and latent climatic regimes.
+
+Its methodological contribution is based on the combination of:
+
+1. **Multi-scale drought assessment:** SPI and SPEI at 3-, 6-, and 12-month accumulation periods.
+2. **Atmospheric dryness analysis:** VPD variability, trends, anomalies, and high-VPD event characteristics.
+3. **Non-parametric statistical inference:** Mann–Kendall, Modified Mann–Kendall, and Sen's slope.
+4. **Structural change detection:** Pettitt change-point analysis and pre/post-change comparisons.
+5. **Time-frequency analysis:** Wavelet Power Spectrum and Global Wavelet Spectrum.
+6. **Latent-state modelling:** Hidden Markov Models and regime transition probabilities.
+7. **Nonlinear dependence analysis:** Copula families and compound-event probabilities.
+8. **Information-theoretic analysis:** Transfer Entropy and directional information transfer.
+
+The combination of these approaches provides a broader analytical perspective on regional atmospheric drought than the application of individual drought indices or trend tests alone.
+
+The comparative nine-province framework also makes it possible to investigate spatial differences in the statistical characteristics of atmospheric dryness and drought.
+
+### Main Scientific Insights
+
+The preliminary findings support four central insights:
+
+- Atmospheric dryness and potential evapotranspiration show widespread positive trends, even though precipitation does not exhibit statistically significant Pettitt change points.
+- SPI and SPEI are strongly correlated, particularly at longer accumulation periods, but their trend and change-point results are not identical.
+- Latent climatic regimes and their expected durations differ across provinces, suggesting heterogeneous temporal behaviour.
+- Copula and Transfer Entropy results identify spatial differences in compound-event dependence and directional information transfer.
+
+These findings provide a basis for further research on atmospheric drought monitoring, regional hydroclimatic variability, and climate-related environmental risks.
+
+---
+
+## 17. Limitations and Methodological Considerations
+
+The findings should be interpreted within the limitations of the data and analytical methods.
+
+### 17.1. Gridded Meteorological Data
+
+NASA POWER provides gridded estimates. The outputs may differ from conventional station observations because of spatial resolution, interpolation, and underlying data sources.
+
+Independent station validation is recommended.
+
+### 17.2. PET Estimation
+
+Potential evapotranspiration is estimated using the Hargreaves–Samani method. Alternative PET formulations may produce different estimates.
+
+### 17.3. Statistical Trends
+
+A statistically significant monotonic trend does not necessarily imply a linear physical process. Trend magnitude, temporal variability, and possible non-stationarity should be considered together.
+
+### 17.4. Change-Point Interpretation
+
+Pettitt identifies a candidate statistical change point. It does not independently identify the physical mechanism responsible for the shift.
+
+### 17.5. HMM Model Selection
+
+The four-state candidate produces the lowest AIC and BIC values among the tested models. However, model selection should also consider state interpretability, parameter stability, initialization sensitivity, and possible overfitting.
+
+### 17.6. Copula Modelling
+
+Compound-event probability estimates depend on the selected marginal distributions, copula family, and tail-threshold definition.
+
+### 17.7. Transfer Entropy
+
+Transfer Entropy measures directional information transfer. It does not independently demonstrate a physical causal relationship.
+
+### 17.8. Statistical Significance
+
+Statistical significance does not automatically imply practical, ecological, or socio-economic significance. The magnitude and physical interpretation of the estimated changes remain important.
+
+---
+
+## 18. Conclusion
+
+This research provides an integrated assessment of atmospheric drought dynamics and climatic regime variability across nine provinces in Southeastern Türkiye during 1981–2025.
+
+The trend analysis identifies statistically significant positive VPD trends in eight provinces and statistically significant positive PET trends in all nine provinces. These results indicate widespread changes in atmospheric dryness and potential evaporative demand in the analysed NASA POWER-derived series.
+
+The Pettitt results identify significant VPD change points in Batman, Diyarbakır, Mardin, Siirt, and Şırnak, while significant PET change points occur in Diyarbakır, Gaziantep, Kilis, Mardin, and Şırnak.
+
+The SPI-12 and SPEI-12 results demonstrate that precipitation-based and climatic-water-balance-based indicators do not necessarily exhibit identical temporal behaviour. The SPI–SPEI correlations become stronger at longer accumulation periods, reaching values as high as 0.9501 at the 12-month scale.
+
+The Hidden Markov Model results reveal province-specific regime persistence and transition characteristics. Copula analysis identifies particularly high estimated compound-event enhancement in Kilis at the examined 2% tail threshold. Transfer Entropy identifies significant directional information-transfer pathways in Gaziantep, Kilis, and Şanlıurfa.
+
+Taken together, these findings demonstrate the importance of examining drought through multiple atmospheric and hydroclimatic dimensions.
+
+The research provides a comparative regional framework for investigating atmospheric dryness, drought persistence, climatic regime variability, and compound hydroclimatic conditions.
+
+---
+
+## 19. Researcher and Academic Profile
 
 **Ahmet Solmaz**
 
-Geography Graduate | Master's Degree in Geography
+**Academic Research Interests**
 
-Dicle University — Geography Teaching (2018–2022)  
-Harran University — Master's Degree in Geography (2023–2026)
-
-**Research Interests:**
-
-- Climatology and Climate Change
+- Climatology
+- Climate Variability and Change
 - Atmospheric Drought Dynamics
 - Hydroclimatic Variability
-- Climate Extremes
+- Extreme Climate Events
 - Statistical Climatology
 - Time-Series Analysis
-- Climate Risk Assessment
+- Climate Risk Analysis
+- Environmental Geography
 - Advanced Statistical Modelling
 
-**Research and Analysis Environment:** R  
-**Primary Data Source:** NASA POWER
+**Research Data:** NASA POWER
+**Statistical Environment:** R
+**Study Region:** Southeastern Türkiye
+**Study Period:** 1981–2025
 
 ---
 
-<p align="center">
-  <strong>Research conducted by Ahmet Solmaz</strong><br>
-  <em>Regional Climatology • Atmospheric Drought • Advanced Statistical Analysis</em>
-</p>
+## 20. Research Statement
+
+This project was designed and conducted by **Ahmet Solmaz** as an independent academic research study focusing on atmospheric drought dynamics, hydroclimatic variability, and climatic regime changes in Southeastern Türkiye.
+
+The project aims to contribute to regional climatology through the integration of conventional drought indicators and advanced statistical methods.
+
+The figures, numerical outputs, and statistical summaries presented in this repository document the analytical results of the research.
+
+---
+
+\<p align="center">
+&#x20; \<strong>RESEARCH CONDUCTED BY AHMET SOLMAZ\</strong>
+\</p>
+
+\<p align="center">
+&#x20; \<em>Atmospheric Drought • Climatology • Hydroclimatic Variability • Advanced Statistical Analysis\</em>
+\</p>
