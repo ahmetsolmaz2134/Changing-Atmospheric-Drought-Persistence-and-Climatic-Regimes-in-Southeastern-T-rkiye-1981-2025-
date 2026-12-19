@@ -1,415 +1,879 @@
 
-# Changing Atmospheric Drought Persistence and Climatic Regimes in Southeastern Türkiye (1981–2025)
+# ================================================================
+# COMPREHENSIVE ACADEMIC README GENERATOR
+# Project:
+# Changing Atmospheric Drought Persistence and Climatic Regimes
+# in Southeastern Türkiye (1981–2025)
+#
+# Researcher: Ahmet Solmaz
+# Data: NASA POWER
+# Language: English
+# ================================================================
+
+# ------------------------------------------------
+# 1. WORKING DIRECTORY
+# ------------------------------------------------
+
+cat("\n============================================\n")
+cat("ACADEMIC README GENERATOR\n")
+cat("============================================\n")
+
+cat("\nCurrent working directory:\n")
+print(getwd())
+
+# Set your working directory to the GitHub repository root
+# Example:
+# setwd("C:/Users/oem/OneDrive/Belgeler/YourRepository")
+
+# ------------------------------------------------
+# 2. FIND ALL FIGURES AND CSV FILES
+# ------------------------------------------------
+
+figures <- list.files(
+  path = ".",
+  pattern = "\\.png$",
+  ignore.case = TRUE,
+  full.names = FALSE
+)
+
+csv_files <- list.files(
+  path = ".",
+  pattern = "\\.csv$",
+  ignore.case = TRUE,
+  full.names = FALSE
+)
+
+figures <- sort(figures)
+csv_files <- sort(csv_files)
+
+cat("\nPNG files found:", length(figures), "\n")
+cat("CSV files found:", length(csv_files), "\n")
+
+if (length(figures) == 0) {
+  stop("No PNG files found. Check your repository directory.")
+}
+
+# ------------------------------------------------
+# 3. MARKDOWN TABLE FUNCTION
+# ------------------------------------------------
+
+escape_markdown <- function(x) {
+  x <- as.character(x)
+  x[is.na(x)] <- "NA"
+  x <- gsub("\\|", "\\\\|", x)
+  x <- gsub("\r|\n", " ", x)
+  x
+}
+
+make_markdown_table <- function(data) {
+
+  if (is.null(data) || nrow(data) == 0 || ncol(data) == 0) {
+    return("No numerical records available.")
+  }
+
+  data <- as.data.frame(data, check.names = FALSE)
+
+  header <- paste0(
+    "| ",
+    paste(escape_markdown(names(data)), collapse = " | "),
+    " |"
+  )
+
+  separator <- paste0(
+    "| ",
+    paste(rep("---", ncol(data)), collapse = " | "),
+    " |"
+  )
+
+  rows <- apply(data, 1, function(r) {
+    paste0(
+      "| ",
+      paste(escape_markdown(r), collapse = " | "),
+      " |"
+    )
+  })
+
+  paste(c(header, separator, rows), collapse = "\n")
+}
+
+# ------------------------------------------------
+# 4. FIGURE GROUPS
+# ------------------------------------------------
+
+figure_groups <- list(
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Research-Regional_Climatology-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Data-NASA_POWER-orange?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Analysis-R-276DC3?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Period-1981--2025-green?style=for-the-badge"/>
-</p>
+  "SPI and Meteorological Drought Analysis" =
+    "^(01_|02_|03_SPI|04_Drought|05_)",
 
-## 1. Research Overview
+  "PET and Climatic Water Balance" =
+    "^S3_",
 
-Atmospheric drought represents a complex hydroclimatic phenomenon involving precipitation deficits, increasing atmospheric evaporative demand, and changes in land–atmosphere moisture conditions.
+  "Atmospheric Dryness and VPD" =
+    "^(03_VPD|04_VPD|S4_)",
 
-This study investigates the temporal evolution, persistence, and structural characteristics of atmospheric drought across nine provinces in Southeastern Türkiye during 1981–2025.
+  "Trend Analysis and Temporal Persistence" =
+    "^S5_",
 
-Using exclusively NASA POWER meteorological data and statistical computing in R, the research integrates standardized drought indices, atmospheric dryness indicators, non-parametric trend analysis, change-point detection, wavelet analysis, Hidden Markov Models, copula-based dependence analysis, and information-theoretic methods.
+  "Pettitt Change-Point Analysis" =
+    "^S6_",
+
+  "Wavelet Analysis and Multi-Scale Variability" =
+    "^S7_",
+
+  "Hidden Markov Models and Climatic Regimes" =
+    "^(06_|07_|S8_)",
 
-The central objective is to investigate whether atmospheric drought conditions exhibit changing temporal structures, persistent climatic regimes, and increasingly complex interactions between precipitation, atmospheric moisture demand, and drought indicators.
+  "Copula and Compound Extreme Events" =
+    "^(08_|09_|S9_)",
+
+  "Transfer Entropy and Information Flow" =
+    "^S10_",
+
+  "Integrated Hydroclimatic Assessment" =
+    "^(10_|12\\.png$)"
+)
+
+# ------------------------------------------------
+# 5. SCIENTIFIC FIGURE GALLERY
+# ------------------------------------------------
+
+figure_section <- c(
+  "# 5. Complete Graphical Results",
+  "",
+  "This section presents the complete collection of graphical outputs",
+  "generated during the research.",
+  "",
+  "All figures are displayed directly from the repository files.",
+  ""
+)
+
+used_figures <- character(0)
+
+for (group_name in names(figure_groups)) {
+
+  selected <- figures[
+    grepl(
+      figure_groups[[group_name]],
+      figures,
+      ignore.case = TRUE
+    )
+  ]
+
+  if (length(selected) > 0) {
+
+    figure_section <- c(
+      figure_section,
+      paste0("## ", group_name),
+      ""
+    )
+
+    for (f in selected) {
+
+      figure_title <- tools::file_path_sans_ext(f)
+
+      figure_section <- c(
+        figure_section,
+        paste0("### ", figure_title),
+        "",
+        paste0("![", figure_title, "](./", f, ")"),
+        ""
+      )
+    }
+
+    used_figures <- c(used_figures, selected)
+  }
+}
+
+# Add any remaining PNG files
+remaining_figures <- setdiff(figures, used_figures)
+
+if (length(remaining_figures) > 0) {
+
+  figure_section <- c(
+    figure_section,
+    "## Additional Graphical Outputs",
+    ""
+  )
+
+  for (f in remaining_figures) {
+
+    figure_section <- c(
+      figure_section,
+      paste0("### ", tools::file_path_sans_ext(f)),
+      "",
+      paste0("![", f, "](./", f, ")"),
+      ""
+    )
+  }
+}
+
+# ------------------------------------------------
+# 6. READ NUMERICAL CSV RESULTS
+# ------------------------------------------------
+
+numerical_section <- c(
+  "# 6. Numerical Results and Statistical Summaries",
+  "",
+  "The following tables are generated automatically from the CSV",
+  "files stored in this repository. Values are taken from the",
+  "available analytical outputs rather than manually reconstructed.",
+  ""
+)
+
+read_csv_safely <- function(file) {
+
+  result <- tryCatch(
+    read.csv(
+      file,
+      stringsAsFactors = FALSE,
+      check.names = FALSE,
+      fileEncoding = "UTF-8-BOM"
+    ),
+    error = function(e) {
+      tryCatch(
+        read.csv(
+          file,
+          stringsAsFactors = FALSE,
+          check.names = FALSE
+        ),
+        error = function(e2) NULL
+      )
+    }
+  )
+
+  result
+}
+
+for (f in csv_files) {
+
+  dat <- read_csv_safely(f)
+
+  numerical_section <- c(
+    numerical_section,
+    paste0("## ", tools::file_path_sans_ext(f)),
+    "",
+    paste0(
+      "**Source file:** [",
+      f,
+      "](./",
+      f,
+      ")"
+    ),
+    ""
+  )
+
+  if (is.null(dat) || nrow(dat) == 0) {
+
+    numerical_section <- c(
+      numerical_section,
+      "The file could not be read or contains no records.",
+      ""
+    )
+
+    next
+  }
+
+  # Prevent excessively long README tables
+  max_rows <- 60
+
+  displayed <- dat
+
+  if (nrow(dat) > max_rows) {
+    displayed <- dat[seq_len(max_rows), , drop = FALSE]
+  }
+
+  numerical_section <- c(
+    numerical_section,
+    make_markdown_table(displayed),
+    ""
+  )
+
+  if (nrow(dat) > max_rows) {
+
+    numerical_section <- c(
+      numerical_section,
+      paste0(
+        "The table displays the first ",
+        max_rows,
+        " rows. The complete dataset is available in the linked CSV file."
+      ),
+      ""
+    )
+  }
+
+  numerical_section <- c(
+    numerical_section,
+    ""
+  )
+}
 
-## 2. Study Area
+# ------------------------------------------------
+# 7. RESEARCH OVERVIEW
+# ------------------------------------------------
 
-The research covers nine provinces in Southeastern Türkiye:
+overview <- c(
 
-Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Siirt, Şırnak, and Şanlıurfa.
+"# Changing Atmospheric Drought Persistence and Climatic Regimes in Southeastern Türkiye (1981–2025)",
 
-The regional comparison provides an opportunity to investigate spatial differences in atmospheric drought characteristics and climatic variability.
+"<p align=\"center\">",
+"<img src=\"https://img.shields.io/badge/Research-Regional_Climatology-blue?style=for-the-badge\"/>",
+"<img src=\"https://img.shields.io/badge/Data-NASA_POWER-orange?style=for-the-badge\"/>",
+"<img src=\"https://img.shields.io/badge/Analysis-R-276DC3?style=for-the-badge\"/>",
+"<img src=\"https://img.shields.io/badge/Period-1981--2025-green?style=for-the-badge\"/>",
+"</p>",
 
-## 3. Data and Variables
+"",
 
-All meteorological data were obtained from NASA POWER.
+"## 1. Research Background and Scientific Motivation",
 
-| Variable | NASA POWER Parameter |
-|---|---|
-| Mean temperature | T2M |
-| Maximum temperature | T2M_MAX |
-| Minimum temperature | T2M_MIN |
-| Precipitation | PRECTOTCORR |
-| Relative humidity | RH2M |
-| Wind speed | WS2M |
+"Atmospheric drought is a multidimensional hydroclimatic phenomenon",
+"associated with precipitation variability, atmospheric evaporative",
+"demand, moisture availability, and the persistence of dry conditions.",
 
-- Study period: 1981–2025
-- Spatial coverage: 9 provinces
-- Temporal resolution: Daily input data and monthly analytical series
-- Programming environment: R
+"Conventional precipitation-based drought indicators provide valuable",
+"information about meteorological drought. However, they may not fully",
+"represent changes in atmospheric moisture demand and the temporal",
+"structure of hydroclimatic extremes.",
 
-Potential evapotranspiration was estimated using the Hargreaves–Samani approach.
+"In a warming climate, increasing atmospheric moisture demand may",
+"modify the relationship between precipitation deficits and drought",
+"conditions. Consequently, an assessment based exclusively on",
+"precipitation-based indicators may provide an incomplete understanding",
+"of regional atmospheric drought dynamics.",
+
+"This research was designed to investigate these interconnected",
+"processes across Southeastern Türkiye during 1981–2025.",
 
-NASA POWER data represent gridded meteorological estimates rather than direct conventional weather-station observations.
+"The study combines conventional drought indices with atmospheric",
+"dryness indicators, non-parametric trend analysis, change-point",
+"detection, wavelet analysis, Hidden Markov Models, copula methods,",
+"and information-theoretic approaches.",
 
-## 4. Methodological Framework
+"",
 
-The analytical framework consists of the following components.
+"## 2. Why Was This Research Conducted?",
 
-### 4.1. Meteorological Drought Assessment
+"The principal motivation is to examine whether atmospheric drought",
+"has changed not only in magnitude but also in its temporal persistence,",
+"statistical structure, and interactions with other hydroclimatic",
+"variables.",
 
-- Standardized Precipitation Index (SPI-3, SPI-6, SPI-12)
-- Standardized Precipitation Evapotranspiration Index (SPEI-3, SPEI-6, SPEI-12)
-- Drought frequency, duration, and cumulative severity
-- SPI–SPEI correlation and comparative assessment
-- Climatic water balance
+"Five scientific gaps motivate the research:",
 
-### 4.2. Atmospheric Dryness Assessment
+"1. Precipitation-based drought indicators do not independently",
+"   represent atmospheric evaporative demand.",
 
-- Vapor Pressure Deficit (VPD)
-- Monthly and seasonal VPD variability
-- Deseasonalized atmospheric dryness anomalies
-- High-VPD event frequency and duration
-- VPD climatology and extreme conditions
+"2. Long-term trends do not fully describe the persistence and",
+"   duration of drought events.",
 
-### 4.3. Trend and Change-Point Analysis
+"3. Conventional trend tests cannot independently identify all",
+"   structural changes in hydroclimatic time series.",
 
-- Mann–Kendall trend test
-- Modified Mann–Kendall assessment
-- Sen's slope estimator
-- Lag-1 autocorrelation
-- Pettitt change-point detection
-- Pre-change and post-change comparisons
+"4. Linear correlation may be insufficient for describing nonlinear",
+"   dependence and joint extreme-event probabilities.",
 
-### 4.4. Wavelet Analysis
+"5. Conventional statistical methods do not fully characterize",
+"   latent climatic regimes or directional information transfer.",
 
-- Continuous Wavelet Transform (CWT)
-- Wavelet Power Spectrum (WPS)
-- Global Wavelet Spectrum (GWS)
-- Dominant temporal periodicities
-- Multi-scale hydroclimatic variability
+"Therefore, this research adopts an integrated statistical framework",
+"to investigate the temporal dynamics and structural complexity of",
+"atmospheric drought.",
 
-### 4.5. Hidden Markov Models
+"",
 
-- Two-, three-, and four-state models
-- AIC and BIC model comparison
-- Climatic regime classification
-- State transition probability matrices
-- Expected regime duration
-- Temporal persistence of climatic states
+"## 3. Research Objectives and Questions",
 
-### 4.6. Copula-Based Compound Event Analysis
+"The main objective is to investigate changing atmospheric drought",
+"characteristics, persistence, and climatic regimes across nine",
+"provinces in Southeastern Türkiye.",
 
-- Dependence between atmospheric dryness and drought indicators
-- Tail dependence assessment
-- Copula family comparison
-- Joint extreme-event probabilities
-- Compound hot-dry and atmospheric drought conditions
+"Specific research questions include:",
 
-### 4.7. Information-Theoretic Analysis
+"- Have atmospheric dryness indicators exhibited significant",
+"  long-term changes between 1981 and 2025?",
 
-- Transfer Entropy
-- Directional information transfer
-- Precipitation → VPD
-- VPD → Drought
-- Provincial comparison of information-transfer pathways
+"- Do SPI and SPEI reveal similar or different drought trends?",
 
-Transfer Entropy is interpreted as directional information transfer rather than definitive physical causation.
+"- Have significant hydroclimatic change points occurred, and",
+"  do their timing and magnitude vary between provinces?",
 
----
+"- Do precipitation, drought indices, and VPD exhibit variability",
+"  at different temporal scales?",
 
-# 5. Research Findings and Visual Results
+"- Can latent climatic regimes be identified through Hidden",
+"  Markov Models?",
 
-The following figures summarize the principal analytical outputs.
+"- How persistent are the identified climatic states?",
 
-## 5.1. SPI and SPEI: Meteorological Drought Dynamics
+"- Do atmospheric dryness and drought indicators exhibit nonlinear",
+"  dependence and compound extreme-event behavior?",
 
-The SPI and SPEI indicators provide complementary information on precipitation deficits and climatic water-balance variability.
+"- Is there directional information transfer between precipitation,",
+"  atmospheric dryness, and drought indicators?",
 
-The comparison allows the identification of differences between precipitation-driven drought and atmospheric water-demand-related drought.
+"",
 
-![SPI 3](./01_SPI3_9provinces.png)
+"## 4. Study Area and Data",
 
-![SPI SPEI Boxplot](./01_SPI_SPEI_Box.png)
+"The study covers nine provinces in Southeastern Türkiye:",
 
-![SPI 6](./02_SPI6_9provinces.png)
+"Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Siirt,",
+"Şırnak, and Şanlıurfa.",
 
-![SPI SPEI Heatmap](./02_SPI_SPEI_Heat.png)
+"| Parameter | Description |",
+"|---|---|",
+"| Study period | 1981–2025 |",
+"| Study region | Southeastern Türkiye |",
+"| Number of provinces | 9 |",
+"| Data source | NASA POWER |",
+"| Input temporal resolution | Daily |",
+"| Analytical temporal resolution | Monthly |",
+"| Statistical environment | R |",
 
-![SPI 12](./03_SPI12_9provinces.png)
+"### NASA POWER Variables",
 
-![Drought Metrics](./04_Drought_Metrics_9provinces.png)
+"| Variable | Parameter |",
+"|---|---|",
+"| Mean air temperature | T2M |",
+"| Maximum air temperature | T2M_MAX |",
+"| Minimum air temperature | T2M_MIN |",
+"| Precipitation | PRECTOTCORR |",
+"| Relative humidity | RH2M |",
+"| Wind speed | WS2M |",
 
-![Drought Duration and Severity](./05_Duration_Severity.png)
+"Potential evapotranspiration was estimated using the",
+"Hargreaves–Samani approach.",
 
-![SPI 12 Heatmap](./05_SPI12_Heatmap_9provinces.png)
+"NASA POWER provides gridded meteorological estimates. These data",
+"should not be interpreted as direct conventional weather-station",
+"measurements.",
 
-### Additional SPEI and Water Balance Results
+"",
 
-![PET and Precipitation](./S3_01_PET_vs_Precipitation.png)
+"## 5. Methodological Framework",
 
-![Climatic Water Balance](./S3_02_Climatic_Water_Balance.png)
+"### 5.1. Meteorological Drought",
 
-![SPEI 3](./S3_03_SPEI3_9provinces.png)
+"- SPI-3, SPI-6, and SPI-12",
+"- SPEI-3, SPEI-6, and SPEI-12",
+"- Drought frequency, duration, and severity",
+"- SPI–SPEI correlation and comparison",
+"- Potential evapotranspiration",
+"- Climatic water balance",
 
-![SPEI 6](./S3_04_SPEI6_9provinces.png)
+"SPI characterizes standardized precipitation anomalies, whereas",
+"SPEI incorporates precipitation and potential evapotranspiration.",
+"Their comparison helps evaluate the contribution of atmospheric",
+"water demand to drought characterization.",
 
-![SPEI 12](./S3_05_SPEI12_9provinces.png)
+"### 5.2. Atmospheric Dryness",
 
-![SPI 12 vs SPEI 12](./S3_06_SPI12_vs_SPEI12.png)
+"- Vapor Pressure Deficit (VPD)",
+"- Monthly and seasonal VPD variability",
+"- Deseasonalized VPD anomalies",
+"- High-VPD event frequency and duration",
+"- Monthly VPD climatology",
 
-![SPI SPEI Correlation](./S3_07_SPI_SPEI_Correlation.png)
+"VPD is used to investigate atmospheric moisture demand. It is",
+"not, by itself, a direct measurement of soil moisture or agricultural",
+"water stress.",
 
-**Preliminary interpretation:**
+"### 5.3. Trend and Persistence Analysis",
 
-The 12-month SPI and SPEI series demonstrate relatively strong correlations across the nine provinces, with correlation coefficients ranging approximately from 0.915 to 0.950.
+"- Mann–Kendall trend test",
+"- Modified Mann–Kendall assessment",
+"- Sen's slope estimator",
+"- Lag-1 autocorrelation",
+"- Drought event duration and severity",
 
-However, the long-term trend results indicate that the two drought indicators do not necessarily exhibit identical temporal behavior.
+"Trend analysis evaluates the direction and magnitude of temporal",
+"changes. Persistence analysis examines temporal dependence and",
+"the duration of dry conditions.",
 
-## 5.2. Atmospheric Dryness and Vapor Pressure Deficit
+"### 5.4. Change-Point Detection",
 
-VPD provides an important indicator of atmospheric evaporative demand and moisture-related stress.
+"- Pettitt change-point test",
+"- Estimated change years",
+"- Pre-change and post-change comparisons",
+"- Provincial differences in structural shifts",
 
-![VPD Boxplot](./03_VPD_Box.png)
+"### 5.5. Wavelet Analysis",
 
-![VPD Trend](./04_VPD_Trend.png)
+"- Continuous Wavelet Transform",
+"- Wavelet Power Spectrum",
+"- Global Wavelet Spectrum",
+"- Multi-scale temporal variability",
 
-![Monthly VPD Trajectories](./S4_01_Monthly_VPD_Trajectories.png)
+"Wavelet methods are used to investigate the temporal evolution",
+"of variability across different periodic scales.",
 
-![VPD Anomalies](./S4_02_VPD_Anomalies_Deseasonalized.png)
+"### 5.6. Hidden Markov Models",
 
-![Annual VPD Heatmap](./S4_03_Annual_VPD_Anomaly_Heatmap.png)
+"- Two-state, three-state, and four-state specifications",
+"- AIC and BIC comparison",
+"- Latent climatic state classification",
+"- State transition probabilities",
+"- Expected state duration",
 
-![High VPD Events](./S4_04_High_VPD_Frequency_Duration.png)
+"HMMs provide a probabilistic framework for investigating latent",
+"climatic states and transitions between them.",
 
-![Seasonal VPD Distribution](./S4_05_Seasonal_VPD_Distribution.png)
+"### 5.7. Copula Analysis",
 
-![Monthly VPD Climatology](./S4_06_Monthly_VPD_Climatology_IQR.png)
+"- Dependence structure assessment",
+"- Copula family comparison",
+"- Tail dependence",
+"- Joint extreme-event probabilities",
+"- Compound atmospheric dryness and drought conditions",
 
-**Preliminary findings:**
+"### 5.8. Transfer Entropy",
 
-- Eight of the nine provinces exhibit statistically significant positive VPD trends.
-- Şanlıurfa records the highest mean VPD, approximately 2.05 kPa.
-- Diyarbakır and Batman also demonstrate significant increases in atmospheric dryness.
-- The results indicate a widespread increase in atmospheric moisture demand across the study region.
+"- Precipitation → VPD",
+"- VPD → Drought",
+"- Directional information transfer",
+"- Provincial comparison",
 
-These findings suggest that atmospheric dryness is an important dimension of regional hydroclimatic change.
+"Transfer Entropy is interpreted as directional information transfer,",
+"not as definitive evidence of physical causation.",
 
-## 5.3. Trend Analysis and Temporal Persistence
+""
+)
 
-Non-parametric statistical methods were applied to identify long-term trends and evaluate temporal persistence.
+# ------------------------------------------------
+# 8. SCIENTIFIC FINDINGS AND INTERPRETATION
+# ------------------------------------------------
 
-![Lag 1 ACF](./S5_01_Lag1_ACF_Heatmap.png)
+interpretation <- c(
 
-![Mann Kendall Tau](./S5_02_MannKendall_Tau_Heatmap.png)
+"# 7. Principal Findings and Scientific Interpretation",
 
-![Sen Slope](./S5_03_Sen_Slope_DotPlot.png)
+"## 7.1. SPI and SPEI: Different Dimensions of Drought",
 
-![MK vs MMKH](./S5_04_MK_vs_MMKH_Pvalues.png)
+"The comparison of SPI and SPEI indicates that precipitation-based",
+"and climatic water-balance-based drought indicators share important",
+"common variability, while potentially representing different",
+"hydroclimatic responses.",
 
-**Preliminary findings:**
+"The reported SPI-12 and SPEI-12 correlation coefficients range",
+"approximately from 0.915 to 0.950 across the study provinces.",
 
-The results reveal considerable differences between meteorological drought indicators and atmospheric dryness.
+"Despite this strong association, their long-term trend results",
+"are not identical. Three provinces exhibit statistically significant",
+"positive SPI-12 trends, whereas no statistically significant",
+"SPEI-12 trends were identified in the preliminary results.",
 
-VPD demonstrates significant increasing trends in eight provinces, whereas SPI-12 exhibits statistically significant positive trends in only three provinces.
+"This difference highlights the importance of evaluating both",
+"precipitation anomalies and atmospheric water demand.",
 
-The results emphasize the importance of evaluating atmospheric dryness independently from precipitation-based drought indicators.
+"A positive SPI trend should not automatically be interpreted",
+"as increasing drought severity. Its direction must be understood",
+"as a shift toward relatively more positive standardized",
+"precipitation conditions.",
 
-## 5.4. Climatic Regime Shifts: Pettitt Analysis
+"",
 
-Pettitt's test was applied to identify potential structural changes in the hydroclimatic time series.
+"## 7.2. VPD: Increasing Atmospheric Dryness",
 
-![Pettitt Change Points](./S6_01_Pettitt_ChangePoint_Heatmap.png)
+"Positive and statistically significant VPD trends were identified",
+"in eight of the nine provinces.",
 
-![Pre Post Mean Shift](./S6_02_Pre_vs_Post_Mean_Shift.png)
+"Şanlıurfa exhibited the highest reported mean VPD, approximately",
+"2.05 kPa.",
 
-![SPEI Regime Shifts](./S6_03_SPEI12_Regime_Shifts.png)
+"These results suggest a widespread increase in atmospheric",
+"moisture demand across the study region.",
 
-![VPD Regime Shifts](./S6_04_VPD_Regime_Shifts.png)
+"The spatial consistency of the positive VPD trends is an important",
+"finding because it indicates that atmospheric dryness may be",
+"changing even where precipitation-based drought trends are",
+"not statistically significant.",
 
-![CWB Regime Shifts](./S6_05_CWB_Regime_Shifts.png)
+"However, VPD trends should not be interpreted as direct evidence",
+"of soil moisture depletion without independent soil moisture",
+"or land-surface validation.",
 
-**Preliminary findings:**
+"",
 
-Significant upward VPD regime shifts were identified in five provinces.
+"## 7.3. Trend Analysis and Temporal Persistence",
 
-The detected change years vary across the region, indicating that atmospheric dryness did not undergo a uniform temporal transition.
+"The trend results demonstrate that hydroclimatic indicators",
+"do not exhibit identical temporal behavior.",
 
-The findings suggest spatially heterogeneous changes in regional atmospheric conditions.
+"The positive VPD trends contrast with the more limited",
+"statistically significant SPI-12 trends.",
 
-## 5.5. Wavelet Analysis: Multi-Scale Hydroclimatic Variability
+"Lag-1 autocorrelation provides information about temporal",
+"dependence between consecutive observations. Drought event",
+"duration and severity provide complementary information about",
+"the persistence of dry episodes.",
 
-Wavelet methods were used to investigate temporal variability at different periodic scales.
+"Persistence should be evaluated through event definitions,",
+"consecutive dry months, event duration, and transition behavior,",
+"rather than inferred from trend significance alone.",
 
-The analysis provides a framework for examining the changing temporal structure of precipitation, drought indices, and atmospheric dryness.
+"",
 
-### Global Wavelet Spectrum
+"## 7.4. Pettitt Analysis: Spatially Heterogeneous Change Points",
 
-![Global Wavelet Precipitation](./S7_GWS_pre_9provinces.png)
+"The preliminary Pettitt results indicate significant VPD",
+"change points in five provinces and significant PET change",
+"points in five provinces.",
 
-![Global Wavelet SPI](./S7_GWS_spi_12_9provinces.png)
+"Significant precipitation change points were identified in",
+"Siirt and Şırnak.",
 
-![Global Wavelet SPEI](./S7_GWS_spei_12_9provinces.png)
+"For SPI-12, significant change points were identified in",
+"Batman, Siirt, and Şırnak.",
 
-![Global Wavelet VPD](./S7_GWS_vpd_kpa_9provinces.png)
+"For SPEI-12, a significant change point was identified",
+"in Siirt.",
 
-### Wavelet Power Spectrum
+"These results suggest that hydroclimatic structural changes",
+"are spatially heterogeneous rather than occurring uniformly",
+"across Southeastern Türkiye.",
 
-![WPS Precipitation](./S7_WPS_pre_9provinces.png)
+"A Pettitt change point indicates a statistical shift in the",
+"series distribution; it does not independently establish",
+"the physical cause of that shift.",
 
-![WPS SPI](./S7_WPS_spi_12_9provinces.png)
+"",
 
-![WPS SPEI](./S7_WPS_spei_12_9provinces.png)
+"## 7.5. Wavelet Analysis: Multi-Scale Variability",
 
-![WPS VPD](./S7_WPS_vpd_kpa_9provinces.png)
+"The wavelet results provide a framework for investigating",
+"the temporal and scale-dependent structure of precipitation,",
+"SPI, SPEI, and VPD.",
 
-The wavelet framework allows the investigation of dominant temporal scales and potential changes in the frequency structure of regional hydroclimatic variability.
+"Interpretation should focus on statistically significant",
+"power regions, dominant periodic scales, temporal continuity,",
+"and the Cone of Influence.",
 
-## 5.6. Hidden Markov Models: Climatic Regime Identification
+"Apparent high-power regions should not be described as",
+"significant periodicities unless the relevant significance",
+"assessment supports that interpretation.",
 
-Hidden Markov Models were implemented to investigate latent climatic states and their temporal transitions.
+"",
 
-Two-, three-, and four-state models were compared using information criteria.
+"## 7.6. Hidden Markov Models: Climatic Regimes",
 
-![HMM AIC BIC](./S8_01_HMM_AIC_BIC.png)
+"Among the tested model specifications, the four-state model",
+"produced lower AIC and BIC values than the two-state and",
+"three-state alternatives in all nine provinces.",
 
-![HMM Regimes](./S8_02_HMM_Regimes.png)
+"Estimated state durations range approximately from",
+"1.15 to 3.71 months.",
 
-![HMM Durations](./S8_03_HMM_Durations.png)
+"These results suggest that the temporal structure of latent",
+"climatic conditions may differ between provinces.",
 
-### Additional Regime Visualizations
+"Nevertheless, the four-state specification should not be",
+"considered definitively superior solely because it has",
+"lower information criteria.",
 
-![HMM Climatic Regimes](./06_HMM_Regimes.png)
+"Model stability, state separation, sensitivity to initial",
+"conditions, uncertainty, and physical interpretability",
+"should also be evaluated.",
 
-![HMM Regime Shares](./07_HMM_Share.png)
+"",
 
-**Preliminary findings:**
+"## 7.7. Copula Analysis: Compound Extreme Events",
 
-The four-state specification produced lower AIC and BIC values than the two- and three-state alternatives in all nine provinces among the tested models.
+"The preliminary copula results identify Kilis as the province",
+"with the strongest reported compound-event enhancement.",
 
-Estimated state durations vary across provinces, approximately between 1.15 and 3.71 months.
+"At the 2% tail threshold, the estimated enhancement coefficient",
+"is approximately 5.49.",
 
-These differences indicate that the persistence and transition characteristics of climatic regimes are spatially heterogeneous.
+"This suggests that the dependence structure between the",
+"investigated variables may substantially affect the probability",
+"of joint extreme conditions.",
 
-Further model validation is necessary before assigning definitive physical meanings to individual latent states.
+"The coefficient must be interpreted according to its exact",
+"definition, reference probability, selected copula family,",
+"and uncertainty interval.",
 
-## 5.7. Copula Analysis: Compound Atmospheric and Drought Extremes
+"It should not automatically be interpreted as an observed",
+"5.49-fold increase in the number of real-world events.",
 
-Copula-based methods were used to examine dependence structures and joint extreme-event probabilities.
+"",
 
-![Copula Dependence](./S9_01_Copula_Dependence.png)
+"## 7.8. Transfer Entropy: Directional Information Transfer",
 
-![Compound Event Heatmap](./S9_02_Compound_Heatmap.png)
+"Significant precipitation-to-VPD information transfer was",
+"identified in Gaziantep, Kilis, and Şanlıurfa.",
 
-![Copula Scatter](./S9_03_Copula_Scatter.png)
+"A significant VPD-to-drought information-transfer pathway",
+"was identified only in Kilis.",
 
-### Additional Compound Event Results
+"These findings suggest that directional information-transfer",
+"structures differ between provinces.",
 
-![Copula Compound Conditions](./08_Copula_Compound.png)
+"Transfer Entropy identifies directional statistical information",
+"transfer under the specified model and assumptions. It does",
+"not independently demonstrate physical causation.",
 
-![Coupling Matrix](./09_Coupling_Matrix.png)
+"",
 
-**Preliminary findings:**
+"## 7.9. Integrated Interpretation",
 
-Kilis exhibits the strongest compound-event enhancement among the nine provinces.
+"Taken together, the preliminary findings indicate that",
+"atmospheric dryness, precipitation-based drought, and",
+"climatic water-balance indicators exhibit different",
+"temporal characteristics across Southeastern Türkiye.",
 
-At the 2% tail threshold, its estimated enhancement coefficient reaches approximately 5.49.
+"The widespread positive VPD trends, spatially heterogeneous",
+"change points, latent climatic regimes, and compound-event",
+"dependence provide complementary perspectives on regional",
+"hydroclimatic variability.",
 
-This finding indicates that the dependence structure of extreme atmospheric conditions may substantially influence joint-event probabilities.
+"The integrated interpretation emphasizes that atmospheric",
+"drought should be investigated through multiple indicators",
+"and statistical approaches rather than a single drought index.",
 
-## 5.8. Transfer Entropy: Directional Information Transfer
+""
+)
 
-Transfer Entropy was employed to investigate directional information exchange between precipitation, atmospheric dryness, and drought conditions.
+# ------------------------------------------------
+# 9. LIMITATIONS AND SCIENTIFIC ROBUSTNESS
+# ------------------------------------------------
 
-The analysis focuses on two pathways:
+limitations <- c(
 
-- Precipitation → VPD
-- VPD → Drought
+"# 8. Limitations and Methodological Considerations",
 
-![Transfer Entropy Heatmap](./S10_01_TE_Heatmap.png)
+"Several limitations should be considered when interpreting",
+"the findings.",
 
-![Transfer Entropy Pathways](./S10_02_TE_By_Pathway.png)
+"1. NASA POWER is a gridded meteorological product. Independent",
+"   station-based validation is recommended where observations",
+"   are available.",
 
-**Preliminary findings:**
+"2. Potential evapotranspiration estimated using Hargreaves–Samani",
+"   is an approximation and may differ from estimates obtained",
+"   using more comprehensive meteorological inputs.",
 
-Statistically significant precipitation-to-VPD information transfer was identified in Gaziantep, Kilis, and Şanlıurfa.
+"3. Autocorrelation and seasonality may influence the significance",
+"   of trend and dependence analyses.",
 
-A significant VPD-to-drought information-transfer pathway was detected in Kilis.
+"4. Wavelet results require careful consideration of significance",
+"   testing and edge effects.",
 
-These findings suggest that hydroclimatic interactions differ between provinces and that directional information-transfer structures are not spatially uniform.
+"5. HMM model selection should consider stability and physical",
+"   interpretability in addition to AIC and BIC.",
 
-## 5.9. Integrated Hydroclimatic Assessment
+"6. Copula estimates should be accompanied by uncertainty",
+"   assessment and sensitivity to the selected dependence model.",
 
-The individual analyses were integrated to provide a comparative assessment of atmospheric drought, climatic variability, and regional differences.
+"7. Transfer Entropy results should not be interpreted as",
+"   definitive causal relationships.",
 
-![Integrated Synthesis](./10_Synthesis_Z.png)
+"8. Multiple statistical tests may increase the probability",
+"   of false-positive findings. Where appropriate, multiple",
+"   testing procedures should be considered.",
 
-![Additional Synthesis](./12.png)
+"",
 
-The integrated framework combines drought indicators, atmospheric dryness, statistical trends, climatic regime characteristics, and compound-event behavior.
+"## 9. Research Contributions",
 
----
+"The research provides an integrated regional climatological",
+"framework through:",
 
-# 6. Overall Scientific Interpretation
+"- A nine-province assessment of atmospheric dryness and drought.",
+"- A combined analysis of SPI, SPEI, and VPD.",
+"- Non-parametric trend and change-point assessment.",
+"- Multi-scale analysis of hydroclimatic variability.",
+"- Probabilistic identification of latent climatic regimes.",
+"- Evaluation of temporal regime persistence.",
+"- Copula-based compound extreme-event analysis.",
+"- Information-theoretic assessment of directional interactions.",
+"- Reproducible statistical workflows developed in R.",
 
-The preliminary results indicate that atmospheric dryness and conventional meteorological drought indicators exhibit different temporal characteristics across Southeastern Türkiye.
+"",
 
-Three findings are particularly important.
+"## 10. Reproducibility and Data Availability",
 
-First, increasing VPD trends across eight provinces suggest a widespread intensification of atmospheric moisture demand.
+"All graphical outputs and available numerical summaries are",
+"provided in this repository.",
 
-Second, the differences between SPI-12 and SPEI-12 trends indicate that precipitation deficits alone may not adequately characterize the full complexity of atmospheric drought dynamics.
+"The PNG figures are embedded directly in this README.",
+"CSV files are linked and their numerical contents are",
+"presented in the results section where readable.",
 
-Third, Hidden Markov Models, copula analysis, and Transfer Entropy reveal additional structural characteristics that cannot be fully represented by conventional trend analysis.
+"All analyses were developed using the R statistical",
+"computing environment and NASA POWER meteorological data.",
 
-Taken together, the findings support a multi-dimensional interpretation of regional atmospheric drought involving temporal variability, persistence, climatic regime transitions, and compound hydroclimatic interactions.
+"",
 
-These interpretations remain preliminary and should be evaluated alongside model diagnostics, uncertainty assessment, and sensitivity analyses.
+"## 11. Researcher",
 
-# 7. Research Contributions
+"**Ahmet Solmaz**",
 
-The study contributes to regional climatological research through:
+"Geography | Climatology | Environmental Research",
 
-1. A multi-indicator assessment of atmospheric drought across nine provinces.
-2. A combined evaluation of SPI, SPEI, and VPD.
-3. An investigation of long-term trends and climatic change points.
-4. Multi-scale temporal variability analysis using wavelet methods.
-5. Latent climatic regime identification through Hidden Markov Models.
-6. Copula-based assessment of compound extreme conditions.
-7. Information-theoretic analysis of directional hydroclimatic interactions.
-8. A reproducible R-based regional climatological research framework.
+"Research interests:",
 
-# 8. Data Limitations and Reproducibility
+"- Climate Variability and Change",
+"- Atmospheric Drought",
+"- Statistical Climatology",
+"- Extreme Climate Events",
+"- Hydroclimatic Variability",
+"- Climatic Regime Analysis",
+"- Environmental Geography",
 
-NASA POWER provides gridded meteorological estimates. Consequently, the results should be interpreted with consideration of spatial resolution, data uncertainty, and the limitations of gridded meteorological products.
+"",
 
-Additional validation against independent meteorological observations is recommended where available.
+"**Data source:** NASA POWER",
 
-The statistical significance of individual analyses does not necessarily establish physical causation.
+"**Programming environment:** R",
 
-All analyses and visualizations are developed using R.
+"**Study period:** 1981–2025",
 
-The repository includes analytical scripts, statistical summaries, graphical outputs, and supporting result files.
+"**Study region:** Southeastern Türkiye",
 
-# 9. Researcher
+"",
 
-**Ahmet Solmaz**
+"*Research project prepared by Ahmet Solmaz.*",
 
-Geography | Climatology | Environmental Research
+"*Numerical findings presented in this README are preliminary analytical results and should be interpreted in conjunction with the corresponding statistical outputs, model diagnostics, and data limitations.*",
 
-Academic interests:
+""
+)
 
-- Climate Variability and Change
-- Atmospheric Drought
-- Statistical Climatology
-- Extreme Climate Events
-- Hydroclimatic Variability
-- Climate Regime Analysis
-- Environmental Geography
+# ------------------------------------------------
+# 10. BUILD COMPLETE README
+# ------------------------------------------------
 
-**Data Source:** NASA POWER  
-**Programming Environment:** R  
-**Study Period:** 1981–2025  
-**Study Region:** Southeastern Türkiye
+readme_content <- c(
+  overview,
+  figure_section,
+  numerical_section,
+  interpretation,
+  limitations
+)
 
----
+writeLines(
+  enc2utf8(readme_content),
+  con = "README.md",
+  useBytes = TRUE
+)
 
-*Research project prepared by Ahmet Solmaz.*
+# ------------------------------------------------
+# 11. FINAL REPORT
+# ------------------------------------------------
 
-*The reported numerical findings are preliminary analytical results and remain subject to methodological validation and further scientific interpretation.*
+cat("\n============================================\n")
+cat("README GENERATION COMPLETED\n")
+cat("============================================\n")
+
+cat("Total PNG figures:", length(figures), "\n")
+cat("Total CSV files:", length(csv_files), "\n")
+cat("Figure groups:", length(figure_groups), "\n")
+cat("README file: README.md\n")
+
+cat("\nPlease check the following:\n")
+cat("1. All PNG files are in the repository root.\n")
+cat("2. All CSV files are in the repository root.\n")
+cat("3. The generated README.md is in the repository root.\n")
+cat("4. Review the scientific interpretation before publication.\n")
+
+cat("\nDONE!\n")
