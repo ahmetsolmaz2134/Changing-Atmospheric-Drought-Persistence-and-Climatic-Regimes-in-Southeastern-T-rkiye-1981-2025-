@@ -1,16 +1,5 @@
 # Changing Atmospheric Drought Persistence and Climatic Regimes in Southeastern Türkiye (1981–2025)
 
-\<p align="center">
-&#x20; \<strong>ATMOSPHERIC DROUGHT • HYDROCLIMATIC VARIABILITY • CLIMATIC REGIME SHIFTS • COMPOUND EXTREMES\</strong>
-\</p>
-
-\<p align="center">
-&#x20; \<strong>Researcher: Ahmet Solmaz\</strong>\<br>
-&#x20; Geography | Climatology | Environmental Research\<br>
-&#x20; Study Period: 1981–2025 | Study Region: Southeastern Türkiye\<br>
-&#x20; Primary Data Source: NASA POWER | Statistical Environment: R
-\</p>
-
 ---
 
 ## Abstract
